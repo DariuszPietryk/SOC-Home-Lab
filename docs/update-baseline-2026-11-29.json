@@ -1,0 +1,20 @@
+{
+  "purpose": "Existing portfolio files referenced by the additive November update; normal full-repo checks require them to exist.",
+  "existing_files": [
+    "SECURITY.md",
+    "platforms/mitre-caldera/INSTALLATION.md",
+    "docs/build-guide/00-preparation.md",
+    "docs/build-guide/01-proxmox.md",
+    "docs/build-guide/02-networking.md",
+    "docs/build-guide/03-vmware.md",
+    "docs/build-guide/04-wazuh.md",
+    "docs/build-guide/05-windows-telemetry.md",
+    "docs/build-guide/06-event-collection.md",
+    "docs/build-guide/07-detection.md",
+    "docs/build-guide/08-shuffle.md",
+    "docs/build-guide/09-live-automation.md",
+    "labs/01-encoded-powershell-detection/README.md",
+    "labs/02-shuffle-webhook-test/README.md",
+    "labs/03-live-wazuh-shuffle-automation/README.md"
+  ]
+}

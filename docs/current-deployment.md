@@ -1,18 +1,33 @@
-# Deployment snapshot
+# Current deployment and validation status
 
-[Home](../README.md) · [Architecture](../architecture/current/README.md) · [Inventory](../architecture/inventory.md)
+[Home](../README.md) · [Inventory](../architecture/inventory.md)
 
-**Documentation date:** 17 November 2026. **Latest network baseline in this record:** 16 November 2026.
+**Updated: 29 November 2026.** These are dated observations from my lab work, not a live service-health dashboard.
 
-My server services run on Proxmox, while the Windows endpoint and other VMware guests are recorded on the iMac. The shared-VLAN test established Windows-to-Wazuh connectivity through the dedicated adapters.
-
-| Area | Recorded outcome | Remaining work |
+| Area | What I have validated | Still open |
 |---|---|---|
-| Windows → Wazuh | TCP 1514, active agent, dashboard access and raw telemetry collection | Revalidate after routing changes |
-| Application Event 101 | Event reached the manager archive | Custom alert not yet validated |
-| Wazuh → Shuffle | Live Linux-event integration validated 9 Nov | Windows-originated delivery and current-runtime retest |
-| Caldera | 5.3.0 dashboard access recorded 16 Nov | Agent, operation, placement and detection validation |
-| Windows Server 2025 | VMware guest and Desktop Experience installation recorded | AD DS/DNS and domain tests |
-| ER605 | Partial configuration and troubleshooting | Complete endpoint/server routed-policy validation |
+| Windows Server | Fresh Server 2025 installation on Proxmox VM 100; installed build/UBR and clean DISM/SFC checks | Ongoing maintenance and backup/recovery testing |
+| Active Directory | AD DS/DNS, DC hostname, SYSVOL/NETLOGON, domain join and ordinary-user sign-in | Further GPO/audit exercises and a broader health baseline |
+| Windows monitoring | WIN11-SOC and DC01 both Active in Wazuh; DC authentication detections | Ubuntu Wazuh enrollment and domain integration not verified |
+| Sysmon | Windows Event 1/5 searchable in `wazuh-archives-*`; rule `100101` alerts searchable in `wazuh-alerts-*` | Retention/storage policy and negative testing |
+| Caldera | Linux agent/session work and the blue response exercise; successful response ability rows | A correlated Caldera → Wazuh detection/investigation case study |
+| Shuffle + IRIS | Both applications running on VM 120 in the recorded check; synthetic alert stored through the IRIS API | Dynamic Windows alert forwarding to this new workflow and deduplication |
+| Ollama | VM 130, small Qwen3 experiments and custom `soc-l1-analyst`; HTTP call from Shuffle returns a response | Evidence accuracy, performance and host migration |
+| AI → IRIS | Simple model-name value stored; static note works | Full model-assessment serialization/validation remains unfinished |
+| Latest Python action | Structured hardcoded `TEST_ONLY` result returned; `iris_note` variable selected | A full run proving the new Python note was stored in IRIS, then real model-output validation |
 
-A dated test result is not continuous service-health monitoring. [Network history](network-history.md) separates earlier router experiments from the successful shared-VLAN baseline. The [roadmap](roadmap.md) tracks the next validation steps.
+## Last confirmed workflow position
+
+1. A synthetic Wazuh-shaped payload reaches the webhook.
+2. The HTTP action calls Ollama using a fixed alert prompt.
+3. Shuffle Tools returns hardcoded test data, including `auto_close_allowed: false`.
+4. IRIS is configured to read that action's `message.iris_note`.
+5. The final saved IRIS note after this mapping is the next verification step, not a completed result.
+
+A previous webhook run completed the HTTP and IRIS API calls. Adding raw model JSON to the note caused HTTP 400; a plain note and later a simple dynamic model-name note worked. Proper JSON-safe transfer of a validated assessment remains open.
+
+## Infrastructure boundaries
+
+The mini PC has 32 GB installed. The iMac's last verified capacity is 40 GB; a 64 GB upgrade was ordered, not confirmed installed. Ollama still ran on Proxmox in the later integration tests despite the proposed move.
+
+The local working network and SSH management paths are documented without operational addresses. A complete routed VLAN 121/122 policy and a comprehensive home-network deny test are not claimed. Temporary installation adapters were used during setup; their current state needs explicit revalidation.

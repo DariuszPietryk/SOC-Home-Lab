@@ -1,0 +1,19 @@
+# EXAMPLE ONLY: substitute private values locally; never commit the live config.
+Host lab-jump
+    HostName PROXMOX_MANAGEMENT_IP
+    User MANAGEMENT_SSH_USER
+
+Host caldera-web
+    HostName CALDERA_LAB_IP
+    User LAB_SSH_USER
+    ProxyJump lab-jump
+    LocalForward 127.0.0.1:8889 127.0.0.1:8888
+    LocalForward 127.0.0.1:7012 127.0.0.1:7012
+    SessionType none
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30
+
+Host ubuntu-target
+    HostName UBUNTU_TARGET_LAB_IP
+    User LAB_SSH_USER
+    ProxyJump lab-jump

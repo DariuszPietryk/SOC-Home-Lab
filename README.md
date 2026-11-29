@@ -1,64 +1,59 @@
 # SOC Home Lab | Detection Engineering & Security Automation
 
-**Personal project · Ongoing development**
+**Personal portfolio · In progress · Updated 29 November 2026**
 
-I'm building a home Security Operations Centre to develop practical skills in endpoint monitoring, detection engineering, security automation and network troubleshooting. This repository documents my implementation, test results, technical decisions and lessons learned.
+I'm building a home SOC to develop my skills in detection engineering, Windows and Linux administration, security automation and investigation workflows. This repository explains what I built, how I tested it, what went wrong and what I'm working on next.
 
-My environment combines **Proxmox VE**, **VMware Fusion**, **Wazuh**, **Sysmon**, **Shuffle SOAR** and **MITRE Caldera**. I've validated a Windows PowerShell detection and a separate Linux-event-to-SOAR workflow. My next goal is to connect these foundations into a controlled end-to-end emulation and investigation exercise.
+My lab now includes **Active Directory, Wazuh, Sysmon, MITRE Caldera, Shuffle SOAR, DFIR-IRIS and Ollama**. The latest work connects identity monitoring and endpoint telemetry with investigation tooling, while keeping the AI triage experiment separate from verified detection results.
 
-![SOC home lab architecture](architecture/current/current-topology.svg)
+![Current lab architecture](architecture/current/current-topology.svg)
 
-## Featured work
+## Latest progress
 
-| Case study | What I implemented | Recorded result |
+| Work | What I did | Recorded outcome |
 |---|---|---|
-| **[01 — Detecting encoded PowerShell](labs/01-encoded-powershell-detection/README.md)** | Sysmon process telemetry and custom Wazuh rule `100101`, extending built-in rule `92057` | Two level-13 alerts from a harmless positive test; 3 Nov 2026 |
-| **[02 — Testing a SOAR webhook](labs/02-shuffle-webhook-test/README.md)** | A Shuffle workflow, synthetic Wazuh-shaped JSON and offline Docker dependency troubleshooting | Workflow reached `FINISHED`; 7 Nov 2026 |
-| **[03 — Automating a live alert](labs/03-live-wazuh-shuffle-automation/README.md)** | Real Linux journal event → Wazuh rule `100102` → Shuffle integration | Automatic forwarding and completed workflow; 9 Nov 2026 |
+| [Caldera response training](labs/04-caldera-response-training/README.md) | Ran an authorised blue-team response exercise against a Linux target | Successful discovery/response ability rows on 22 Nov; Netcat terminated; certificate completion reported |
+| [Active Directory and identity detections](labs/05-active-directory-detections/README.md) | Rebuilt Windows Server on Proxmox, configured AD DS/DNS, joined Windows 11 and onboarded DC01 to Wazuh | Failed logon `4625` → rule `60122`, level 5; lockout `4740` → rule `60115`, level 9; detection tests on 27 Nov |
+| [Searchable Sysmon telemetry](labs/06-sysmon-archive-visibility/README.md) | Enabled JSON archives, Filebeat archive forwarding and the archive data view | Notepad process creation/termination searchable without requiring a security alert; 27 Nov |
+| [PowerShell detection follow-up](labs/01-encoded-powershell-detection/FOLLOW_UP_2026-11-27.md) | Repeated the benign encoded-command test and checked the actual matching rule | Five level-13 alerts under existing rule `100101`; duplicate experimental rule removed |
+| [SOAR, IRIS and local AI](labs/07-iris-ollama-triage/README.md) | Added IRIS to the Shuffle VM, deployed Ollama and tested API/data mappings | Synthetic alerts created in IRIS; model-name mapping works; Python action returns a hardcoded `TEST_ONLY` result |
 
-[View the detection result](labs/01-encoded-powershell-detection/evidence/24-custom-rule-100101-success.png) · [View the live automation result](labs/03-live-wazuh-shuffle-automation/docs/screenshots/shuffle-finished-execution.png)
+**Where I am now:** the four-node flow is wired as **Webhook → Ollama HTTP call → Shuffle Tools Python → IRIS**. The latest Python step is a smoke test, not a working model-output validator. Its note mapping is configured, but the final IRIS write after that change is not yet verified. Automatic closure remains outside the implemented workflow.
+
+## Earlier foundation
+
+- [Lab 01 — Encoded PowerShell detection](labs/01-encoded-powershell-detection/README.md): custom Wazuh rule and harmless positive test, originally validated 3 Nov.
+- [Lab 02 — Synthetic Shuffle webhook](labs/02-shuffle-webhook-test/README.md): workflow execution and offline Docker troubleshooting, 7 Nov.
+- [Lab 03 — Live Linux-event automation](labs/03-live-wazuh-shuffle-automation/README.md): real journal event automatically forwarded from Wazuh to Shuffle, 9 Nov.
+
+The newer IRIS/Ollama tests use manually submitted, Wazuh-shaped JSON and a fixed model prompt. They do not yet establish automatic processing of new Windows detections through the complete AI/IRIS workflow.
 
 ## Environment
 
-| VM | Host | Role | Latest documented result |
-|---|---|---|---|
-| Wazuh SIEM — VM 110 | Proxmox / mini PC | Manager, indexer and dashboard | Windows ingestion and custom detection tests |
-| Shuffle SOAR — VM 120 | Proxmox / mini PC | Webhooks and workflow automation | Live Linux-event automation |
-| Windows 11 — `WIN11-SOC` | VMware Fusion / iMac | Sysmon and Wazuh endpoint | Active agent and event collection on 16 Nov |
-| MITRE Caldera | VMware Fusion / iMac | Future adversary-emulation testing | 5.3.0 dashboard captured; 0 agents and 0 operations |
-| Windows Server 2025 | VMware Fusion / iMac | Planned AD DS and DNS exercises | Desktop Experience installation recorded; domain role not yet validated |
+| Host | VMs / services | Latest documented position |
+|---|---|---|
+| Proxmox mini PC — 32 GB physical RAM | DC01 (100), Wazuh (110), Shuffle + IRIS (120), Ollama (130) | Four VM roles; IRIS shares VM 120 rather than being another VM |
+| Intel iMac — VMware Fusion; 40 GB RAM last verified | Windows 11, Ubuntu target, Caldera | Three existing VMware lab VMs |
+| Planned AI relocation | Ollama to a VMware guest after an iMac RAM upgrade | Migration and 64 GB installation not yet verified |
 
-The network baseline documented here is my **16 November 2026 shared-VLAN Windows-to-Wazuh test**. Routed segmentation and the other unfinished milestones are tracked separately; these pages describe dated results rather than live service health.
+[Full VM inventory](architecture/inventory.md) · [Current architecture](architecture/current/README.md) · [Future design](architecture/planned-design/README.md)
 
-[Full hardware and VM inventory](architecture/inventory.md) · [Current architecture](architecture/current/README.md) · [Planned segmentation](architecture/planned-design/README.md)
+## What I've learned
 
-## Engineering decisions and lessons
-
-- **Trace the signal before tuning the rule.** I checked local Sysmon events, agent collection, Wazuh decoding and parent-rule matches to locate detection problems.
-- **Validate each stage independently.** A reachable webhook, matching rule and finished workflow establish different parts of the pipeline.
-- **Separate network diagnosis from the final design.** Shared VLAN 122 restored local Windows-to-Wazuh connectivity; controlled routing between VLANs remains a separate objective.
-- **Investigate successful exits as well as errors.** A zero-byte Shuffle app script caused containers to exit with code 0 without processing work.
+- A VM name does not set the Windows guest hostname; domain-controller naming and DNS need their own validation.
+- An update screen saying complete is weaker evidence than the installed build, servicing state and a clean health check.
+- Missing results can be caused by a conflicting search filter or the wrong index, rather than failed collection.
+- An HTTP action reporting success is different from an API accepting a valid alert and storing the intended note.
+- A correct AI verdict can still contain invented evidence. Valid JSON and HTTP 200 do not establish reliable triage.
 
 [Engineering notes](docs/engineering-notes.md) · [Troubleshooting](docs/troubleshooting.md)
 
-## Reproduction and supporting material
+## Reproduction and ongoing work
 
-The [numbered build guides](docs/build-guide/README.md) cover the host setup, networking, platform installation, telemetry, detections and automation. They are reproduction procedures; the case studies identify what I actually validated.
+The [build-guide index](docs/build-guide/README.md) links the installation and verification procedures. Case studies record my actual results; reproduction steps and future safeguards are labelled separately.
 
-| Location | Contents |
-|---|---|
-| `architecture/` | Hardware/VM inventory, topology and intended network policy |
-| `docs/build-guide/` | Numbered installation, configuration and verification guides |
-| `platforms/` | Platform roles, configuration references and Caldera dashboard evidence |
-| `labs/` | Case studies, detection rules, harmless tests and reviewed screenshots |
-| `configs/` | Configuration examples with placeholder values |
-| `templates/new-exercise/` | Consistent structure for future experiments |
-| `scripts/` | Documentation and publication checks |
+My immediate priorities are verifying the Python note in IRIS, replacing the fixed AI prompt with actual event fields, implementing independent JSON/evidence validation, testing failure paths and mapping Wazuh severity correctly into IRIS. CyberChef/deterministic decoding and the AI-host move remain planned.
 
-## Next milestones
+[Current status](docs/current-deployment.md) · [Roadmap](docs/roadmap.md) · [Rule register](docs/rule-register.md) · [Changelog](CHANGELOG.md)
 
-I'm working towards stronger negative testing, a validated Windows-alert-to-Shuffle path, routed lab segmentation and a benign Caldera operation correlated with Wazuh telemetry. Lab 01's negative test has not yet been documented as executed. I have not yet demonstrated a Caldera operation or a Caldera-generated Wazuh detection.
-
-[Roadmap](docs/roadmap.md) · [Project history](docs/source-map.md) · [Changelog](CHANGELOG.md) · [Documentation conventions](CONTRIBUTING.md)
-
-All exercises concern authorised lab systems. Public examples use placeholders, and only selected reviewed screenshots are included. Credentials, operational addressing and raw logs remain private. [Security and evidence policy](SECURITY.md).
+Only authorised lab systems are in scope. Public examples use placeholders, and selected screenshots are reviewed before publication. Credentials, operational addresses, raw logs, private domain details and full configurations remain private. [Evidence and security policy](SECURITY.md).

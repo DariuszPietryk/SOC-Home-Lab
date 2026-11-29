@@ -1,0 +1,6 @@
+{
+  "source": "Wazuh-SIEM",
+  "agent": {"id": "001", "name": "WIN11-SOC"},
+  "rule": {"id": "100101", "level": 13, "description": "Encoded PowerShell detected"},
+  "test": true
+}

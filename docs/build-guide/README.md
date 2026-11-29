@@ -1,22 +1,26 @@
-# Build this SOC lab
+# Reproduction guides
 
 [Home](../../README.md)
 
-These guides explain how to reproduce the lab architecture and tests, with the relevant machine, prerequisites and checkpoints identified. The case studies record my dated results; a reproduction procedure does not imply that every installation command has a retained execution record. Configuration snippets use placeholders for local substitution.
+My case studies describe actual test results. These guides explain reproduction and distinguish unfinished integration steps from validated behaviour. All operational values require private local substitution.
 
-| Step | Guide | Checkpoint |
+| Step | Guide | Purpose |
 |---|---|---|
-| 00 | [Plan and prepare](00-preparation.md) | Equipment, capacity, snapshots and local addressing plan |
-| 01 | [Proxmox host and VMs](01-proxmox.md) | Management works; guest inventory created |
-| 02 | [Switch and Proxmox networking](02-networking.md) | Lab access ports and bridge agree |
-| 03 | [VMware Fusion and Windows network](03-vmware.md) | Windows can connect to Wazuh TCP 1514 |
-| 04 | [Wazuh installation](04-wazuh.md) | Manager, indexer and dashboard running |
-| 05 | [Windows, Sysmon and Wazuh agent](05-windows-telemetry.md) | Sysmon process creation and active agent |
-| 06 | [Validate event collection](06-event-collection.md) | Local event, manager ingestion and alert are checked separately |
-| 07 | [Encoded PowerShell detection](07-detection.md) | Custom rule and harmless test reproduced |
-| 08 | [Shuffle installation and webhook](08-shuffle.md) | Sample alert reaches completed execution |
-| 09 | [Live Wazuh → Shuffle](09-live-automation.md) | Actual Linux event reaches workflow |
-| 10 | [Caldera installation](10-caldera.md) | UI loads; credentials remain private |
-| 11 | [Validation and maintenance](11-validation.md) | Results recorded and temporary diagnostics cleaned up |
+| 00 | [Preparation](00-preparation.md) | Equipment and scope |
+| 01 | [Proxmox](01-proxmox.md) | Host and guest foundation |
+| 02 | [Networking](02-networking.md) | Switch/access/bridge baseline |
+| 03 | [VMware](03-vmware.md) | Windows lab connection |
+| 04 | [Wazuh](04-wazuh.md) | Monitoring service setup |
+| 05 | [Windows telemetry](05-windows-telemetry.md) | Sysmon and agent |
+| 06 | [Collection checks](06-event-collection.md) | Event stages |
+| 07 | [PowerShell detection](07-detection.md) | Original custom-rule exercise |
+| 08 | [Shuffle](08-shuffle.md) | Webhook setup |
+| 09 | [Live Linux automation](09-live-automation.md) | Earlier real-event integration |
+| 10 | [Caldera platform](10-caldera.md) | Initial UI/platform setup |
+| 11 | [Validation](11-validation.md) | Maintenance checkpoints |
+| 12 | [AD DS and Windows recovery](12-active-directory.md) | Rebuild, domain setup and identity test prerequisites |
+| 13 | [Archive indexing](13-archive-indexing.md) | Search benign Sysmon events |
+| 14 | [Caldera and SSH access](14-caldera-and-tunnels.md) | Training and transport checkpoints |
+| 15 | [IRIS/Ollama workflow](15-iris-ollama-workflow.md) | Latest synthetic workflow and unfinished validation stage |
 
-The shared-VLAN baseline is a troubleshooting stage. Do not run emulation until segmentation and authorised targets have been verified. [Intended network policy](../../architecture/network-policy.md).
+Steps 00–11 document the earlier baseline. The newer case studies and dated status pages supersede older inventory/completion statements, while preserving those exercise results.

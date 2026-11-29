@@ -2,22 +2,20 @@
 
 [Home](../README.md) · [Security policy](../SECURITY.md)
 
-**Review date:** 17 November 2026.
+## Update review — 29 November 2026
 
-## Public evidence
+The new material describes generic VM roles, documented tests and placeholder procedures. Live addressing, personal home paths, private domain names/SIDs, credentials, keys, live webhook paths and full configuration exports are excluded. The private working PDFs are not public deliverables.
 
-The repository includes seven selected screenshots showing detection results, completed Shuffle executions, action output and the Caldera login/dashboard. They were inspected at full resolution and checked for PNG text/EXIF metadata. Their exact bytes are recorded in [the image review manifest](reviewed-images.json).
+Seven newly selected screenshots were reviewed at full resolution and recorded in the [dated image manifest](reviewed-images-2026-11-29.json). They show Caldera ability results, Windows build/health checks, a Wazuh result table, the workflow canvas, the synthetic Python output and an initial Ollama model listing. Selection/extraction preserves the screenshot content; no fabricated or generated dashboard evidence is included.
 
-Generic service/test labels such as `WIN11-SOC`, `wazuh` and `wazuh-siem` remain visible. The Caldera login screen includes public vendor contact text, and its dashboard displays the wildcard bind address `0.0.0.0`. These do not disclose personal accounts or a live host address.
+The images contain generic technical role labels, built-in account names, rule IDs, timestamps, a short Caldera training-agent label and a public model digest. None of those displayed values is a password, agent authentication key or access token. Detailed SID/FQDN, raw event, private network and IRIS-record captures are excluded.
 
-The architecture diagram contains role names, VLAN/bridge labels and documented paths. Configuration examples use symbolic placeholders.
+The original evidence-review manifest remains separate; its exact earlier bytes are not replaced by the dated list. The combined current repository was checked against both review manifests, retaining the seven earlier images alongside the seven new selections. Prior Git history is outside this file review.
 
-## Kept private
+## Check scope
 
-Credentials, enrollment keys, operational addressing, device MACs/serials, detailed network captures, raw logs, full service configurations and VM exports are excluded from public documentation. Broader screenshots that reveal unnecessary operational details are not included.
+Publication checking covers text patterns, allowed file types, relative links, syntax and exact hashes of registered images. It cannot establish every possible secret is absent or validate live infrastructure. The latest source records end before the final Python-note write is verified, and the documentation preserves that limitation.
 
-## Automated checks
+## Connected-repository verification
 
-The local checker verifies relative Markdown links, XML/JSON syntax, selected sensitive-text patterns, excluded file types and exact reviewed-image hashes. Controlled test cases confirmed rejection of a concrete address, broken link, credential-like assignment and changed image. The sample Bash script also passed syntax checking.
-
-These checks support manual review; they do not identify every possible secret, inspect all existing Git history or validate running services. Infrastructure outcomes are recorded separately in dated case studies.
+The update was reconciled with the existing main-branch tree rather than replacing the repository wholesale. Existing files were preserved, the original PowerShell case study links to its dated follow-up, and the root ignore rules now exclude common private logs, configuration and VM exports. The combined local tree passed the full checker with all relative links resolved and all 14 reviewed image hashes unchanged. These checks do not scan every historical commit or test running services.

@@ -1,11 +1,15 @@
-# Custom Wazuh rule register
+# Wazuh rule register
 
 [Home](../README.md)
 
-| ID | Purpose | State |
+| ID | Kind / purpose | Latest recorded state |
 |---|---|---|
-| `100101` | Lab 01 encoded PowerShell; child of built-in `92057` | Positive matches demonstrated; negative-test execution not evidenced |
-| `100102` | Lab 03 Linux `soclab03` marker event | Rule match and live Shuffle forwarding demonstrated |
-| `100103` | Candidate Windows Application Event 101 exercise | Reserved here for future work; no rule shipped, deployment unverified |
+| `100101` | Custom encoded PowerShell child rule of `92057` | Original positive test plus later five-alert retest; retained |
+| `100102` | Custom Linux journal marker for earlier Shuffle test | Historical real-event integration validated |
+| `100103` | Previously reserved Application Event 101 candidate | Not deployed/validated here; keep reserved until reconciled locally |
+| `100001` | Pre-existing local rule noted during cleanup | Preserved; exact content not exported or reclassified in this update |
+| `100002` | Experimental duplicate PowerShell rule | Removed from active XML after test/backup; do not ship as a validated detector |
+| `60122` | Built-in Windows authentication failure | Event 4625 test validated, level 5 in this lab |
+| `60115` | Built-in account lockout | Event 4740 test validated, level 9 in this lab |
 
-Reserve the next unused ID before creating a rule. Check all existing manager rules as well as this register; this document cannot discover rules deployed privately. Do not reuse IDs when retiring a historical exercise.
+Built-in IDs are not custom work. Reserve/check new IDs against all deployed private rule files, not just this table. Negative-test execution for the original detector remains undocumented.

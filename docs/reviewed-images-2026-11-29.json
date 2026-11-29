@@ -1,0 +1,40 @@
+{
+  "review_date": "2026-11-29",
+  "images": [
+    {
+      "path": "labs/04-caldera-response-training/evidence/caldera-response-abilities.png",
+      "sha256": "3ac50d0200cb42b8e98eceef554db3fc40a6d3e45c150a6beb703c0b58f501ec",
+      "review": "Individual successful ability rows; operation still running"
+    },
+    {
+      "path": "labs/05-active-directory-detections/evidence/windows-build-and-dism.png",
+      "sha256": "0f93c3e8dbb18748d946e2c3df41889420fc853fc607a27b47081c3b148e1360",
+      "review": "Installed build and clean component-store scan"
+    },
+    {
+      "path": "labs/05-active-directory-detections/evidence/windows-sfc.png",
+      "sha256": "1d2d110efcc3d082cb903898d37bc9162c60f4bd7049815ce3a68de7397324ea",
+      "review": "System-file integrity check"
+    },
+    {
+      "path": "labs/05-active-directory-detections/evidence/wazuh-authentication-alerts.jpg",
+      "sha256": "037ee9c8114f78190e1292aee62f03d2f0e75dd8576b9eebee23f76832777042",
+      "review": "Generic role/rule result table; no private address or directory SID"
+    },
+    {
+      "path": "labs/07-iris-ollama-triage/evidence/workflow-canvas.png",
+      "sha256": "0f0213bc9360d221ef772df24d9471ddc4096152ec5e52e95be8c788b08e4776",
+      "review": "Wiring only; not completion evidence"
+    },
+    {
+      "path": "labs/07-iris-ollama-triage/evidence/python-test-only-result.png",
+      "sha256": "c9bae8ba968bbecdfae20dfd1f37d26a46147a81cef6b4f7d73942699409e949",
+      "review": "Hardcoded synthetic Python result"
+    },
+    {
+      "path": "platforms/ollama/evidence/initial-qwen-model.png",
+      "sha256": "a8f7f95b1d63fce2f71e70ff3076376d164b2444635d9489c2b29949174d203a",
+      "review": "Initial small-model download/listing; public model digest"
+    }
+  ]
+}

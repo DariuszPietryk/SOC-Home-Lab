@@ -1,26 +1,11 @@
-# Network troubleshooting and evolution
+# Network evolution
 
-[Home](../README.md) · [Current architecture](../architecture/current/README.md)
+[Home](../README.md)
 
-Moving the server services to Proxmox introduced a physical network path between the VMware endpoint and the monitoring VM. I worked through several configurations before validating the shared-VLAN baseline.
+My original Windows detection ran before the later physical networking changes. Moving Wazuh/Shuffle to Proxmox made the VMware-to-server path a separate troubleshooting problem.
 
-| Stage | Finding | What I could conclude |
-|---|---|---|
-| Initial VMware lab | Windows detection worked in Lab 01 | Endpoint-to-SIEM detection was possible before the later network changes |
-| Migration to Proxmox | Wazuh and Shuffle ran on the mini PC; Windows connectivity became a separate issue | Linux-event automation could be tested independently |
-| ER605 experiments | Proxmox-side router ping succeeded; Windows/iMac-side gateway tests failed | Partial router connectivity, not a complete routed path |
-| Subnet overlap | macOS selected a VMware private bridge for the physical-router destination | Actual routing and ARP required inspection; an Up adapter was insufficient |
-| Shared-VLAN baseline — 16 Nov 2026 | Ports 2/3 used untagged VLAN 122; Windows reached Wazuh and the agent became Active | A working local Windows-to-Wazuh connection |
+The dated shared-VLAN baseline placed the two dedicated lab access links in VLAN 122 and restored Windows-to-Wazuh connectivity. Later work used SSH jumps/tunnels for management and additional local service APIs. That progression established particular working paths, not a blanket claim of tested network isolation.
 
-The earlier ER605 experiments do not have a sufficiently clear relative timeline to supersede the dated baseline. I treat them as troubleshooting findings, not proof of the current routed configuration.
+I also encountered overlapping physical/VMware subnets, a duplicate address from a still-active Netplan backup and temporary download adapters. Those are reasons to inspect routes, merged configuration and actual permitted/denied traffic after each change.
 
-## Lessons learned
-
-- Physical link, access membership and PVID need to agree before route changes are useful.
-- Overlapping physical and VMware-private subnets can send traffic down the wrong path.
-- A selected route does not prove ARP resolution or a router response.
-- Source-bound ping can still use an unexpected egress path.
-- Temporary host routes are diagnostic tools, not a substitute for a coherent addressing design.
-- Local connectivity and policy-controlled segmentation require different tests.
-
-[Read-only diagnostics](troubleshooting.md) · [Planned segmented architecture](../architecture/planned-design/README.md)
+The latest inventory keeps Ollama on Proxmox; its VMware relocation is planned. The [current topology](../architecture/current/README.md) and [roadmap](roadmap.md) distinguish implemented paths from pending segmentation and migration.

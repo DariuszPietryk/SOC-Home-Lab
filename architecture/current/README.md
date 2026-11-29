@@ -2,42 +2,40 @@
 
 [Home](../../README.md) · [Inventory](../inventory.md) · [Network policy](../network-policy.md)
 
-I validated the **Windows-to-Wazuh connection on shared VLAN 122 on 16 November 2026**. This page records that baseline. My earlier ER605 experiments did not establish an end-to-end Windows-side routed connection and do not supersede this dated result. See [network history](../../docs/network-history.md).
+**Updated: 29 November 2026.** I run the infrastructure on Proxmox and the endpoint/emulation VMs on VMware Fusion. The diagram separates validated test connections from the unfinished AI validation stage.
 
-![Current documented topology](current-topology.svg)
+![Current SOC lab topology](current-topology.svg)
 
-## Physical and virtual connections
+## Host placement
 
-| Connection | Function | Observed configuration |
-|---|---|---|
-| iMac dedicated USB Ethernet → switch port 2 | VMware Windows lab connection | VLAN 122 untagged; PVID 122 |
-| Proxmox separate USB Ethernet → switch port 3 | `vmbr1` physical lab connection | VLAN 122 untagged; PVID 122 |
-| Proxmox built-in Ethernet → management connection | `vmbr0`, host administration | Kept separate from lab bridge; real address omitted |
-| Switch port 4 | Temporary switch administration | VLAN 1 untagged; 121/122 tagged; PVID 1 in recorded setup |
-| Switch port 5 | Unused in recorded setup | VLAN 1 untagged; 121/122 tagged; PVID 1 in recorded setup |
-
-VLAN 121 existed but was not the Windows access VLAN during the successful shared-VLAN test. Two access ports in one VLAN prove local connectivity, not inter-VLAN routing. Complete home-network isolation still requires explicit validation.
-
-## Verified paths
-
-| Path | Recorded observation |
+| Host | Workloads |
 |---|---|
-| Windows → Wazuh | Ping replies and TCP 1514 succeeded |
-| Wazuh Windows agent | Registered and Active (`WIN11-SOC`, agent 001) |
-| Windows browser → Wazuh dashboard | Accessible |
-| Windows Application Event 101 → Wazuh archive | Raw collection verified; custom alert not demonstrated |
-| Sysmon process event → Wazuh archive | Raw collection verified |
-| Wazuh → Shuffle | Earlier Linux-event automation validated 9 Nov; not revalidated as a Windows pipeline |
-| Caldera UI | Dashboard recorded 16 Nov; network placement unverified |
+| Proxmox | DC01, Wazuh, Shuffle with cohosted IRIS, Ollama |
+| VMware Fusion / iMac | Windows 11, Ubuntu target, Caldera |
 
-## Other VM placement
+Ollama is still on Proxmox in the latest integration tests. The planned iMac move is not shown as completed.
 
-Wazuh and Shuffle run on Proxmox; Windows 11, Caldera and Windows Server 2025 are recorded on VMware Fusion. Caldera and Windows Server are shown separately because their attachment to the working VLAN has not been validated.
+## Observed paths
 
-## Management boundaries
+| Path | Recorded validation |
+|---|---|
+| Windows 11 ↔ DC01 | DNS discovery, domain join and domain-user sign-in |
+| WIN11-SOC / DC01 → Wazuh | Both agents Active; endpoint and authentication telemetry |
+| Windows Sysmon → archive pipeline | Manager JSON archives → Filebeat → indexer → Discover |
+| Caldera / Linux target | Working agent/session checks and blue-team response ability results |
+| Synthetic JSON → Shuffle → IRIS | API creation and visible test alert |
+| Shuffle → Ollama | HTTP response to a fixed test prompt; CPU inference took about two minutes in one check |
+| Simple Ollama field → IRIS | Model-name value visible in a test note |
+| Python test result → IRIS | Mapping configured; final stored note not yet verified |
 
-My network notes record a host input drop rule on the SOC-facing bridge. Management protection remains part of the intended design. Complete isolation still needs routing, forwarding and firewall review plus tests of both permitted and denied flows; an unsuccessful ping alone is insufficient.
+## Physical network baseline and access
 
-## Reproduction and planned changes
+The earlier working physical baseline used the iMac's dedicated lab Ethernet and the mini PC's separate lab Ethernet through switch ports 2/3, both untagged VLAN 122 with PVID 122. Proxmox management uses `vmbr0`; lab VMs use `vmbr1` in the recorded later setup.
 
-The [network setup](../../docs/build-guide/02-networking.md), [VMware setup](../../docs/build-guide/03-vmware.md) and [validation guide](../../docs/build-guide/11-validation.md) describe reproduction. My [planned design](../planned-design/README.md) covers the next segmentation milestone.
+SSH jump/tunnel access lets the iMac reach lab interfaces without publishing administration services. Examples contain loopback listeners and placeholders only. Caldera's UI and the Manx WebSocket needed separate forwards during training.
+
+These facts do not establish comprehensive home-LAN isolation or working policy-controlled routing between VLAN 121 and 122. Temporary internet adapters used for downloads must be checked and removed/disconnected after use; the record is not a live adapter audit.
+
+## Next architecture change
+
+The [planned design](../planned-design/README.md) retains controlled segmentation and the AI-host move as future work. The next application milestone is safe handling of actual model output and a verified IRIS note, followed by dynamic Windows-event processing.

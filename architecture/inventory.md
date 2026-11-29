@@ -1,43 +1,42 @@
-# Hardware and VM inventory
+# Hardware, VMs and service inventory
 
-[Home](../README.md) · [Current architecture](current/README.md)
+[Home](../README.md) · [Topology](current/README.md)
 
-I use an iMac for the VMware guests and a separate mini PC for the monitoring/automation VMs. This inventory records my documented configuration as of 17 November 2026; resource values refer to the dated lab notes rather than a live hypervisor export.
+**Updated: 29 November 2026.** I now have seven documented VM roles across two hosts. Allocations below are last recorded values, not measurements of current consumption.
 
-## Physical equipment
+## Physical hosts
 
-| Equipment | Role | Recorded details / limitation |
+| Host / equipment | Role | Recorded state |
 |---|---|---|
-| Intel iMac | macOS management and VMware Fusion host | 3 GHz six-core Intel Core i5; 40 GB DDR4 2667 MHz |
-| BOSGAME mini PC | Proxmox VE host | Ryzen 5 3500U; 16 GB physical RAM and 512 GB NVMe recorded; later upgrade not verified |
-| TP-Link managed switch | Physical SOC connectivity | VLANs 121/122 defined; ports 2/3 shared untagged VLAN 122 in the dated working setup |
-| Dedicated iMac USB Ethernet | VMware physical lab bridge | AX88179B / TP-Link UE306 referenced during adapter troubleshooting |
-| Separate Proxmox USB Ethernet | Physical uplink for `vmbr1` | Device-specific MAC-derived interface name omitted |
-| TP-Link ER605 | Intended inter-VLAN routing and access policy | Partial setup tested; full Windows-side and routed connectivity unresolved |
-| Synology DS118 | Possible backup/evidence storage | Personal storage is outside emulation scope; mounted shares and backup integration not verified |
+| BOSGAME mini PC / Proxmox | Infrastructure and automation | 32 GB RAM installed, two 16 GB modules; replaces the earlier 16 GB inventory |
+| Intel iMac, 2019, six-core i5 | VMware endpoints and Caldera | 40 GB RAM last verified; 64 GB upgrade ordered but not confirmed installed |
+| Managed TP-Link switch and dedicated adapters | Physical lab path between the hosts | Shared VLAN 122 baseline worked; exact live addressing and device identifiers omitted |
+| ER605 | Intended routing and lab policy | Configuration/troubleshooting documented; complete routed segmentation not established here |
+| Personal router / NAS | Outside emulation scope | Not attack targets; private management/storage details excluded |
 
-The early proposal placed everything on one host. The implemented deployment splits workloads between Proxmox and VMware Fusion.
+## Proxmox VMs
 
-## Existing VMs — five distinct roles
+| VM | Guest / services | Last recorded allocation | Status in this record |
+|---|---|---|---|
+| 100 — DC01 | Windows Server 2025; AD DS, DNS, Wazuh agent | 2 vCPU; 6144 MiB RAM; 80 GiB disk | Rebuilt directly on Proxmox; domain and monitoring tests passed |
+| 110 — Wazuh SIEM | Ubuntu; manager, indexer, dashboard, Filebeat | 3 vCPU; 8192 MiB RAM | Windows endpoint/DC alerts and archive indexing validated |
+| 120 — Shuffle SOAR | Ubuntu; Shuffle and separate DFIR-IRIS 2.4.29 Compose project | 2 vCPU recorded earlier; last allocation shown 7008 MiB | Both stacks ran together in the recorded check; 7168 MiB was the target, not the exact later displayed value |
+| 130 — Ollama AI | Ubuntu; Ollama, Qwen3 trials, custom `soc-l1-analyst` | 2 vCPU; 4096 MiB RAM; 40 GiB disk | Used for the later Shuffle API tests; relocation remains planned |
 
-| VM / ID | Host | Guest / software | Resources in historical notes | Purpose and verified boundary |
-|---|---|---|---|---|
-| Wazuh SIEM / 110 | Proxmox | Ubuntu; Wazuh 4.14.9 recorded in exercise evidence | Around 8 GB RAM noted; actual vCPU/disk not confirmed | Central components; rules `100101` and `100102`; Windows ingestion verified |
-| Shuffle SOAR / 120 | Proxmox | Ubuntu; Docker-based Shuffle; Tools 1.2.0 used in historical tests | Around 6 GB RAM noted; actual vCPU/disk not confirmed | Simulated webhook and real Linux-event integration demonstrated |
-| Windows 11 / `WIN11-SOC` | VMware Fusion | Windows 11 Pro; Sysmon; Wazuh agent 4.14.9 recorded | 2 vCPU / 6 GB RAM recorded in Lab 01 | Endpoint telemetry and encoded PowerShell test; active agent verified later |
-| MITRE Caldera | VMware Fusion | Linux VM; dashboard displays Caldera 5.3.0 | Actual allocation not recorded; installation guide proposes a reproduction allocation | Dashboard loaded; screenshot has 0 agents and 0 operations |
-| Windows Server 2025 | VMware Fusion | Windows Server 2025 Desktop Experience recorded | Actual allocation not confirmed | Intended AD DS and DNS; promotion, domain, address and migration not verified |
+IRIS is an application stack on VM 120. It is not an additional VM. CPU/model inference and combined service memory remain constraints; a host's high displayed VM memory use alone does not establish guest memory pressure.
 
-VM names and IDs are educational inventory labels. Personal usernames, machine MACs, real addresses and domain names are omitted.
+## VMware Fusion VMs on the iMac
 
-## Optional future machines and services
-
-| Addition | Intended use | Status |
+| VM | Purpose | Latest documented status |
 |---|---|---|
-| Linux endpoint | Linux authentication and persistence detection tests | Planned; no separate endpoint recorded |
-| Alert queue / broker | Buffer events if a concrete reliability need appears | Optional proposal; no deployed VM/container evidenced |
-| Network IDS / case management | Later packet visibility or investigation tracking | Possible future work; not deployed |
+| Windows 11 / WIN11-SOC | Domain-joined endpoint; Sysmon and Wazuh | Domain sign-in, rename/OU placement and event visibility validated |
+| Ubuntu target | Linux emulation/response target | Lab connectivity and SSH through Proxmox worked; Caldera training used Linux targets |
+| MITRE Caldera | Training, emulation and response exercises | Agent/session work and blue response ability results recorded |
 
-## Inventory conventions
+Ubuntu's AD join and Wazuh-agent deployment were discussed but are not demonstrated complete. Open WebUI was proposed; a completed deployment is not recorded. CyberChef was discussed and remains planned.
 
-New or changed VMs receive a dated entry with host, guest version, resource allocation and validation outcome. Proposed roles remain separate from deployed services. Actual addresses and credentials stay in private records.
+## Replaced and planned systems
+
+The problematic Windows Server guest on VMware was superseded by a fresh Proxmox build; it was not successfully migrated as the final DC. Deletion of the old guest is not confirmed and it is not counted as an active role.
+
+A VMware Ollama guest and 64 GB iMac configuration remain planned. Purchasing RAM and discussing allocation do not establish installation or migration.

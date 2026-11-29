@@ -1,9 +1,9 @@
-# Shuffle SOAR
+# Shuffle SOAR and DFIR-IRIS
 
-[Project home](../../README.md) · [Inventory](../../architecture/inventory.md)
+[Home](../../README.md) · [Latest case study](../../labs/07-iris-ollama-triage/README.md)
 
-I use Shuffle for webhook-driven workflows. I first tested a synthetic alert, then validated automatic forwarding of a real Linux event from Wazuh.
+I run Shuffle and a separate IRIS 2.4.29 Compose project on Proxmox VM 120. Their combined runtime was checked before adding the new integration. My earlier real Linux-event workflow remains a separate validated exercise.
 
-[Installation and verification guide](../../docs/build-guide/08-shuffle.md)
+The newer investigation flow creates IRIS alerts from synthetic JSON and can call Ollama. Simple dynamic model-name mapping worked; the full model assessment and independent Python validation are still being developed. The latest action returns fixed `TEST_ONLY` data and does not validate model evidence.
 
-Dated exercise results are recorded in the case studies. Actual configuration, addressing and credentials remain private.
+Actual hooks, account/customer identifiers, API keys and Compose environments are private. Retention, resource pressure and duplicate-record prevention remain active considerations.

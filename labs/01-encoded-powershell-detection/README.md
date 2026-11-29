@@ -4,6 +4,8 @@
 
 **Validated:** 3 November 2026 · **Focus:** Windows telemetry and custom detection logic.
 
+**Later retest:** [27 November follow-up](FOLLOW_UP_2026-11-27.md) records the five-alert check and duplicate-rule cleanup. The original result below retains its original date.
+
 ## Objective
 
 I wanted to trace a harmless PowerShell execution from the Windows endpoint into Wazuh and validate a custom detection against the observed Sysmon event.

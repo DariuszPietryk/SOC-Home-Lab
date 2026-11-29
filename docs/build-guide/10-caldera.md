@@ -1,18 +1,9 @@
-# 10 — MITRE Caldera platform
+# 10 — Caldera platform and later training
 
-[Guide index](README.md) · [Next: validation](11-validation.md)
+[Guide index](README.md) · [Current platform status](../../platforms/mitre-caldera/README.md)
 
-Use the detailed [Caldera installation guide](../../platforms/mitre-caldera/INSTALLATION.md): prepare a dedicated Linux VM, install prerequisites, clone the 5.3.0 release and plugin submodules, create a Python virtual environment, install dependencies, build the UI, configure private credentials and verify access.
+The original installation procedure remains in [the Caldera installation guide](../../platforms/mitre-caldera/INSTALLATION.md). The initial 5.3.0 dashboard image with zero agents/operations is an earlier platform-access milestone, not the current activity count.
 
-The [platform page](../../platforms/mitre-caldera/README.md) contains the reviewed login/dashboard images. The dashboard shows **version 5.3.0, 0 agents and 0 operations**. No completed emulation or Wazuh detection from Caldera is claimed.
+The project has since progressed into agent/session training and the [Linux response exercise](../../labs/04-caldera-response-training/README.md). [Step 14](14-caldera-and-tunnels.md) records access and training checkpoints. A Wazuh detection correlated to that response exercise is still a separate future milestone.
 
-Before the first operation:
-
-1. Verify VM placement, allowed network paths and denied access to personal devices.
-2. Snapshot the disposable authorised target.
-3. Verify Sysmon and Wazuh baseline collection.
-4. Choose one benign technique and define its expected telemetry, cleanup and stop condition.
-5. Enroll only the intended lab endpoint using privately handled agent configuration.
-6. Record actual operation outcome and observed telemetry/alerts in a new numbered lab.
-
-Do not mark that future exercise complete based on a dashboard alone. Keep agent payload URLs, keys, operation exports and generated server configuration out of GitHub.
+Actual release versions, target scope and network permissions must be verified locally before reproducing an operation. Live agent launch material, keys and full server configuration stay private.

@@ -1,34 +1,36 @@
 # Roadmap
 
-[Project home](../README.md)
+[Home](../README.md)
 
-## Completed milestones
+## Completed, dated milestones
 
-- [x] Collect Windows/Sysmon telemetry and validate custom PowerShell rule `100101`.
-- [x] Complete a synthetic alert workflow in Shuffle.
-- [x] Forward a real Linux journal alert from Wazuh into Shuffle.
-- [x] Verify Windows-to-Wazuh connectivity and collection on shared VLAN 122.
-- [x] Record access to the Caldera 5.3.0 dashboard.
+- [x] Original PowerShell child-rule positive test, synthetic Shuffle workflow and earlier real Linux-event forwarding.
+- [x] Caldera agent/transport training and a blue-team response exercise with successful response ability results.
+- [x] Fresh Windows Server build directly on Proxmox; AD DS/DNS and Windows domain join.
+- [x] DC01 Wazuh enrollment and controlled failed-login/account-lockout detection tests.
+- [x] Ordinary Sysmon Event 1/5 searchable through JSON archives and Filebeat.
+- [x] Existing encoded PowerShell rule `100101` retest and duplicate experimental-rule cleanup.
+- [x] IRIS on the Shuffle VM; stored synthetic alert; basic Ollama API call and simple model-name mapping.
+- [x] Hardcoded Python action smoke test, explicitly `TEST_ONLY`.
 
-## Current focus
+## Current priority — finish the evidence path
 
-My next iterations strengthen test coverage and complete the links between the existing components.
+- [ ] Verify the Python-generated test note is actually stored in IRIS after the latest mapping.
+- [ ] Replace the hardcoded model prompt and synthetic Python output with real data processing.
+- [ ] Parse and validate model JSON, field types, allowed verdicts and supporting evidence independently.
+- [ ] Test malformed/contradictory/unsupported responses and API/timeouts with human-review fallback.
+- [ ] Serialize validated notes safely, map severity correctly and prevent duplicate records.
+- [ ] Test automatic forwarding of a new Windows detection into the updated workflow.
 
-- [ ] Run and record Lab 01's negative test and assess false positives.
-- [ ] Verify the intended raw-event retention settings after diagnostic archiving.
-- [ ] Revalidate service versions, runtime and reboot recovery.
-- [ ] Resolve ER605/VMware overlap and validate routed VLAN 121/122 policy.
-- [ ] Test lab-to-home/management deny paths before emulation.
-- [ ] Validate a new Application Event 101 detection with an unused rule ID.
-- [ ] Demonstrate a Windows-originated alert reaching Shuffle automatically.
+## Next lab iterations
 
-## Planned case studies
+- [ ] Run/record the original PowerShell negative test and broader false-positive cases.
+- [ ] Correlate the specific Caldera response exercise with Wazuh telemetry/detections.
+- [ ] Verify Ubuntu AD integration and Wazuh enrollment.
+- [ ] Define archive retention and monitor storage/index growth.
+- [ ] Revalidate temporary adapter removal and intended home/management deny paths.
+- [ ] Complete and test controlled routing between intended lab zones.
+- [ ] Verify iMac RAM installation before any Ollama VMware move; rebenchmark/test after migration.
+- [ ] Add deterministic PowerShell decoding; CyberChef integration remains proposed.
 
-| Exercise | Intended outcome | Completion evidence |
-|---|---|---|
-| Controlled Caldera test | Correlate one benign operation with Sysmon/Wazuh | Authorised target, actual operation record and observed detection outcome |
-| Windows domain lab | Develop AD DS/DNS and authentication-monitoring skills | Verified domain configuration, client join and audit events |
-| SOAR triage | Turn an alert into a useful investigation summary | Tested branching, action output and failure handling |
-| Optional Linux endpoint | Expand Linux detection coverage | Separate endpoint collection and reproducible positive/negative tests |
-
-These are planned outcomes, not completed capabilities. An alert queue remains optional and will only be introduced if a buffering/reliability requirement appears. Future work follows the [exercise conventions](../CONTRIBUTING.md).
+A production-ready autonomous AI analyst, automated closure and an installed 64 GB iMac/VMware AI guest are not completed milestones. The working goal is a reliable, explainable, analyst-reviewed lab workflow.

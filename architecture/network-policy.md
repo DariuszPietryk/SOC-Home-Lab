@@ -1,31 +1,20 @@
-# Lab network policy and address placeholders
+# Intended network paths and management access
 
-[Home](../README.md) · [Inventory](inventory.md)
+[Home](../README.md) · [Current architecture](current/README.md)
 
-All addresses below are symbolic. Replace values locally; do not publish a private addressing inventory. VLAN numbers, bridge labels and ports describe educational topology rather than secrets.
+Actual addresses, domain names, device MACs and access credentials remain private. Public commands use symbolic placeholders. This is the intended permission set; it is not proof that every current rule was audited.
 
-| Placeholder | Local meaning |
-|---|---|
-| `WAZUH_LAB_IP` | Wazuh manager/dashboard lab address |
-| `SHUFFLE_LAB_IP` | Shuffle lab address |
-| `CALDERA_LAB_IP` | Caldera VM address, after placement is verified |
-| `PROXMOX_MANAGEMENT_IP` | Management-only address |
-| `LAB_USB_NIC` | Actual Proxmox USB interface; obtain using `ip -br link` |
-| `LAB_MAC_INTERFACE` | Actual dedicated macOS interface; obtain using `networksetup -listallhardwareports` |
-| `LAB_BRIDGE_IP_CIDR` | Optional local bridge address with prefix; omit if host access is unnecessary |
+| Source | Destination | Intended purpose |
+|---|---|---|
+| Windows endpoint / DC / future Linux agent | Wazuh | Agent telemetry TCP 1514; enrollment TCP 1515 only as needed |
+| Approved Windows client | DC01 | DNS, Kerberos and domain services required for joining/authentication; validate the full AD service set |
+| Wazuh | Shuffle webhook | Actual private backend endpoint; a client loopback tunnel URL is not a server address |
+| Shuffle | IRIS | Authenticated lab HTTPS API; customer-scoped integration permissions |
+| Shuffle | Ollama | Lab API TCP 11434; restrict to the intended source rather than exposing it publicly |
+| Authorised analyst | Lab services | SSH jump/tunnels with loopback-bound local listeners |
+| Caldera | Authorised training target | Selected agent contact and exercise channels only |
+| Lab workloads | Home / personal storage | Deny by policy except deliberate management/update paths; verify explicitly |
 
-## Intended minimum flows
+Proxmox `vmbr0` is the management path; `vmbr1` carries the lab. Shared VLAN connectivity is not a routing/security-boundary test. IPv6 and temporary adapters need the same review as IPv4.
 
-| Source | Destination | Protocol / purpose | Status |
-|---|---|---|---|
-| Windows agent | Wazuh manager | TCP 1514, telemetry | Verified on shared VLAN |
-| New agent during enrollment | Wazuh manager | TCP 1515 if automatic enrollment is used | Permit only as required; verify enrollment method |
-| Authorised analyst | Wazuh dashboard | TCP 443 | Windows browser verified |
-| Wazuh manager | Shuffle | TCP 3001 HTTP in historical local test, or configured HTTPS endpoint | Linux-event integration demonstrated historically |
-| Authorised administrator | Caldera | TCP 8888 in the documented setup | UI screenshot available; cross-host path not verified |
-| Approved Caldera agent | Caldera | Configured contact channel only | Planned; do not open all contact ports |
-| Lab workloads | Home devices / NAS / host management | Deny unless a specific approved management path requires it | Must be tested; no completed isolation claim |
-
-SSH and Proxmox administration belong to trusted management paths; they are not blanket allowances from attack endpoints. Wazuh API and indexer ports are not needed for normal agent event delivery. No public inbound port forwarding is part of this design.
-
-Keep IPv4 and IPv6 policy consistent. Log outcomes, test both directions where relevant, and restore temporary outbound update access after installation.
+The [SSH example](../configs/ssh/lab-tunnels.example) documents the two-forward Caldera/Manx pattern and a jump-host pattern. It contains no private endpoints, key material or live account names.

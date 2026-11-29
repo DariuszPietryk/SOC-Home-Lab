@@ -1,9 +1,9 @@
-# Windows Server 2025 — Planned domain lab
+# Windows Server — DC01
 
-[Project home](../../README.md) · [Inventory](../../architecture/inventory.md)
+[Home](../../README.md) · [Case study](../../labs/05-active-directory-detections/README.md) · [Setup reference](../../docs/build-guide/12-active-directory.md)
 
-My VMware environment includes a Windows Server 2025 guest with a recorded Desktop Experience installation. I plan to use it for AD DS, DNS and Windows authentication-monitoring exercises.
+I replaced the unhealthy VMware Server guest with a fresh Windows Server 2025 installation directly on Proxmox VM 100. After clean health checks I configured AD DS/DNS, corrected the DC hostname, verified domain services and joined the Windows 11 endpoint.
 
-Domain promotion, DNS configuration, client joins and any migration to Proxmox are not yet validated in this record. The next case study will document isolated placement, configuration, tests and audit telemetry before treating the domain role as complete.
+DC01 now has a validated Wazuh agent and recorded failed-authentication/account-lockout detection tests. This supersedes the earlier status that described AD as unconfigured. The old VM was not the final successful migration, and its deletion is not confirmed.
 
-Reference: [Microsoft AD DS deployment](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-).
+Private domain names, credentials, SIDs and directory exports are not published. Wider GPO/audit scenarios and recovery testing remain ongoing work.

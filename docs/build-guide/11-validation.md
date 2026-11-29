@@ -1,30 +1,21 @@
-# 11 — Validate and maintain the lab
+# 11 — Session validation and maintenance
 
-[Guide index](README.md) · [Add another exercise](../../CONTRIBUTING.md)
+[Guide index](README.md) · [Current status](../current-deployment.md)
 
-## After a setup change
+I record what each stage proves rather than treating a running service as proof of a complete investigation pipeline.
 
-| Check | Where | Success means |
-|---|---|---|
-| Link, VLAN and bridge membership | Switch, Proxmox, VMware | Physical and virtual attachments match the intended design |
-| TCP 1514 | Windows → Wazuh | Manager service reachable |
-| Agent Active | Wazuh Dashboard | Agent connection established |
-| Sysmon Event 1 | Windows | Local process telemetry exists |
-| Manager-side collection | Wazuh local logs/archive if needed | Event arrived; not necessarily an alert |
-| Positive and negative detection tests | Windows + Wazuh | Match/absence assessed against test scope |
-| Real automation test | Linux + Wazuh + Shuffle | Marker correlated across alert and finished execution |
-| Denied traffic | Each lab zone | Expected forbidden paths fail according to the designed policy |
-| Reboot recovery | One guest at a time | Network/services return after planned restart |
+| Stage | Check |
+|---|---|
+| Network | Intended physical/virtual attachment, allowed service paths and explicit denied paths |
+| Domain | DNS discovery, relevant AD services/shares and normal-user authentication |
+| Agent | Local service plus manager-side Active status |
+| Event | Local generation, manager receipt and the correct archive/alert search source |
+| Detection | Exact matching rule, event/time correlation and positive/negative scope |
+| Automation | Trigger, API status/body and the actual stored downstream record |
+| AI | Independent schema/value/evidence checks; currently unfinished, not implied by HTTP success |
 
-Do not scan home networks as a shortcut. Test only the approved sources, destinations and ports in your own local validation plan. A failed ping alone is insufficient evidence of isolation.
+After a change, verify service recovery and planned restarts, inspect resource pressure from meaningful host/guest measurements, and document the date/outcome. Current archive collection is intentional in the latest validated visibility exercise; its retention/storage policy and live setting need review. Temporary diagnostic collection should return to the intended setting, rather than all archive logging being disabled by habit.
 
-## Finish the session
+Temporary download adapters, routes and firewall rules require explicit cleanup/revalidation. The latest Python test's selected note variable is a configuration checkpoint; a new IRIS record must still be opened to prove storage after that change.
 
-1. Restore temporary raw-event archiving and outbound installation access to intended settings.
-2. Preserve configurations and secrets in private backups; retain only reviewed public evidence here.
-3. Record software versions, test date and outcome. Note failed/unfinished tests explicitly.
-4. Update [inventory](../../architecture/inventory.md), [architecture](../../architecture/current/README.md), [rule register](../rule-register.md), [roadmap](../roadmap.md) and [changelog](../../CHANGELOG.md) as relevant.
-5. Run `python3 scripts/check_repo.py` from the repo root and inspect the staged Git diff before pushing.
-6. If credentials were accidentally committed, rotate them and remove them from Git history; deleting the working file alone is insufficient.
-
-Documentation checks verify file integrity and publication hygiene. Running-service validation is recorded separately in dated lab results.
+Keep operational logs/configuration in private records. Review public changes and run the repository checks before committing. File checks do not test live VMs or inspect the entire existing remote history.

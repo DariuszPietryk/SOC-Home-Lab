@@ -1,17 +1,22 @@
 # Changelog
 
-## 2026-11-17 — Portfolio documentation
+## 2026-11-29 — Identity monitoring and investigation workflow progress
 
-- Presented the project through first-person case studies, recorded outcomes and engineering lessons.
-- Documented five VM roles, hardware, the working shared-VLAN baseline and intended segmentation.
-- Added a numbered reproduction path, placeholder configurations and technical troubleshooting notes.
-- Kept the Windows detection, synthetic webhook test and live Linux-event automation as distinct validation milestones.
-- Added project conventions, an exercise template, a rule register and publication checks for future work.
-- Retained reviewed result screenshots while excluding operational identifiers and private configuration.
+- Updated host/VM inventory: Proxmox DC01, cohosted IRIS and existing Ollama VM; VMware endpoints and Caldera.
+- Documented the Windows Server rebuild and health checks, domain setup/join and controlled Wazuh authentication detections.
+- Added Caldera response-training and Sysmon archive-visibility case studies.
+- Recorded the encoded PowerShell retest and removal of duplicate experimental rule `100002`.
+- Added IRIS/Ollama integration findings and the explicit current stopping point: Python `TEST_ONLY` output, note mapping configured, final stored-note verification pending.
+- Added selected reviewed screenshots and placeholder reproduction/SSH examples.
+- Kept the iMac RAM upgrade, AI move, Ubuntu AD/agent deployment, dynamic AI validation and CyberChef as unfinished work.
 
-## Recorded lab milestones
+## 2026-11-17 — Portfolio foundation
 
-- **2026-11-16:** Windows-to-Wazuh shared-VLAN connectivity and collection; Caldera dashboard record.
-- **2026-11-09:** Real Linux event automatically forwarded from Wazuh into Shuffle.
-- **2026-11-07:** Synthetic Shuffle webhook execution completed.
-- **2026-11-03:** Custom Wazuh rule `100101` matched the benign encoded PowerShell test.
+Architecture, VM inventory, first-person case studies, reproduction guides, future-exercise conventions and public-evidence checks.
+
+## Earlier recorded results
+
+- 2026-11-16: Windows-to-Wazuh connectivity and Caldera dashboard record.
+- 2026-11-09: Real Linux alert automatically forwarded into Shuffle.
+- 2026-11-07: Synthetic webhook workflow completed.
+- 2026-11-03: Original custom PowerShell rule positive test.

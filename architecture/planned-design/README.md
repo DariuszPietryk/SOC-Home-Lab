@@ -1,26 +1,17 @@
-# Planned segmented architecture
+# Planned architecture and integration milestones
 
-[Home](../../README.md) · [Current baseline](../current/README.md)
+[Home](../../README.md) · [Current topology](../current/README.md)
 
-My target is policy-controlled separation between endpoint and monitoring zones. I plan to replace the temporary shared-VLAN baseline after router attachment, gateway configuration and explicit allow/deny tests are validated.
+My next design work improves separation, resource headroom and the reliability of the triage path.
 
-```mermaid
-flowchart TD
-  M[Management zone] -->|Restricted administration| F[Lab router and firewall]
-  E[Endpoint VLAN 121] -->|Explicit allowed flows| F
-  F --> S[Monitoring VLAN 122]
-  E --- W[Windows 11 and future AD lab]
-  S --- Z[Wazuh and Shuffle]
-  C[Caldera controlled test zone] -. Authorised targets only .-> E
-```
-
-| Component | Intended role | Completion condition |
+| Change | Intended benefit | Completion condition |
 |---|---|---|
-| ER605 or equivalent router/firewall | Enforce routes and policy between lab zones | Both physical/VLAN links verified; intended flows permitted and others denied |
-| Windows 11 | Endpoint VLAN 121 | Active Wazuh connection across routed policy |
-| Wazuh and Shuffle | Monitoring VLAN 122 | Telemetry and webhook delivery verified with narrowly scoped rules |
-| Windows Server 2025 | Future domain controller / DNS | AD DS promotion, domain joins, DNS and audit tests recorded |
-| Caldera | Approved disposable endpoint testing | Placement, enrolled agent and benign operation documented |
-| Home devices / NAS | Outside test scope | Denied access from lab according to tested policy |
+| Controlled endpoint/server routing | Explicit service permissions across lab zones | Tested allow/deny rules and retained management access |
+| Move Ollama to VMware | Reduce pressure on the Proxmox host | Verified iMac capacity, deployed guest, transferred model configuration and successful Shuffle API retest |
+| Deterministic evidence decoding | Inspect actual encoded PowerShell text | Base64/UTF-16LE decoding test without executing decoded content |
+| Model-output validator | Reject malformed, contradictory or unsupported assessments | Tested parsing, schema/value/evidence checks and human-review failure path |
+| Dynamic Wazuh → IRIS flow | Link actual detections to investigation records | New benign endpoint test correlated through all stages, with meaningful severity and deduplication |
 
-Do not enable a gateway on a VM until routing and policy are deliberate. My ER605 tests established only partial connectivity, not end-to-end endpoint/server routing. Exact live addresses are private. [Network policy](../network-policy.md) lists service requirements.
+The iMac's 64 GB upgrade and VMware AI deployment are not verified. CyberChef/Open WebUI and a dedicated GPU machine are not part of the deployed inventory. A browser CyberChef image is not assumed to provide a generic decoding REST API.
+
+The latest Python node is a hardcoded smoke test. The safeguards above are planned behaviour, not currently implemented capabilities. No model verdict alone authorises closure or endpoint action.
