@@ -7,12 +7,13 @@
 | Area | What I have validated | Still open |
 |---|---|---|
 | Windows Server | Fresh Server 2025 installation on Proxmox VM 100; installed build/UBR and clean DISM/SFC checks | Ongoing maintenance and backup/recovery testing |
-| Active Directory | AD DS/DNS, DC hostname, SYSVOL/NETLOGON, domain join and ordinary-user sign-in | Further GPO/audit exercises and a broader health baseline |
-| Windows monitoring | WIN11-SOC and DC01 both Active in Wazuh; DC authentication detections | Ubuntu Wazuh enrollment and domain integration not verified |
+| Active Directory | AD DS/DNS, DC hostname, SYSVOL/NETLOGON; Windows and Ubuntu domain joins; ordinary-user authentication | Further GPO/audit exercises and a broader health baseline |
+| Ubuntu identity | realmd/SSSD join, AD user/group lookup, password login, Servers OU placement and PAM home-directory creation/ownership | Wazuh agent enrollment and Linux security telemetry not yet verified |
+| Windows monitoring | WIN11-SOC and DC01 both Active in Wazuh; DC authentication detections | Broader Windows audit coverage and correlated investigation exercises |
 | Sysmon | Windows Event 1/5 searchable in `wazuh-archives-*`; rule `100101` alerts searchable in `wazuh-alerts-*` | Retention/storage policy and negative testing |
 | Caldera | Linux agent/session work and the blue response exercise; successful response ability rows | A correlated Caldera → Wazuh detection/investigation case study |
 | Shuffle + IRIS | Both applications running on VM 120 in the recorded check; synthetic alert stored through the IRIS API | Dynamic Windows alert forwarding to this new workflow and deduplication |
-| Ollama | VM 130, small Qwen3 experiments and custom `soc-l1-analyst`; HTTP call from Shuffle returns a response | Evidence accuracy, performance and host migration |
+| Ollama | VM 130, small Qwen3 experiments and custom `soc-l1-analyst`; HTTP call from Shuffle returns a response | Active base-model metadata, evidence accuracy, performance and host migration |
 | AI → IRIS | Simple model-name value stored; static note works | Full model-assessment serialization/validation remains unfinished |
 | Latest Python action | Structured hardcoded `TEST_ONLY` result returned; `iris_note` variable selected | A full run proving the new Python note was stored in IRIS, then real model-output validation |
 

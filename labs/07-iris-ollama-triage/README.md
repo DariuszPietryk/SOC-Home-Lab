@@ -12,7 +12,7 @@ I am extending my detection lab with an investigation-recording path: receive an
 
 - DFIR-IRIS 2.4.29 in its own Compose project on the existing Shuffle VM, with separate service ports and persistent data.
 - Both application stacks running together in the recorded check; capacity remains constrained.
-- A separate Proxmox Ollama VM and small Qwen3 trials, followed by a custom `soc-l1-analyst` configuration based on Qwen3 1.7B.
+- A separate Proxmox Ollama VM, an initial Qwen3 0.6B model and a custom `soc-l1-analyst` used in the API tests. Later configuration notes specify Qwen3 1.7B; I still need to record the active model's metadata to confirm that base at runtime.
 - A Shuffle HTTP call to `/api/chat`, then an additional Shuffle Tools Python step before IRIS.
 
 Ollama remains on Proxmox in the latest tests. Moving it to the iMac after a RAM upgrade is planned. Open WebUI and CyberChef are not claimed installed.

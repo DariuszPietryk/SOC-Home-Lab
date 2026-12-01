@@ -10,6 +10,12 @@ My old Windows Server guest could display an update as complete while its instal
 
 Naming the VM DC01 did not rename Windows. The post-promotion correction needed DC-aware handling plus DNS/DFSR checks. Similarly, `whoami` in an elevated shell identified the administrative process rather than the standard user signed into the desktop.
 
+## Check Linux identity, authentication and the login environment separately
+
+On Ubuntu, `id` resolved the AD user and groups, but I still tested a password login. That login succeeded while warning that the home directory did not exist. Enabling `pam_mkhomedir` and starting another session fixed the environment; it was not a failed domain join. I checked directory creation and ownership rather than repeating enrollment.
+
+I also ran an AD PowerShell command in Bash during the checks. Keeping the Ubuntu and DC commands clearly labelled avoids confusing a missing command with an AD service problem. Domain integration and Wazuh-agent enrollment are separate milestones.
+
 ## Diagnose the actual data source
 
 A leftover success-only filter hid failed logons. Later, searching the alert index hid harmless Notepad activity that belonged in archives. I validated local creation, manager receipt, forwarding/indexing and the selected search source separately instead of reinstalling working collection.

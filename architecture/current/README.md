@@ -13,6 +13,8 @@
 | Proxmox | DC01, Wazuh, Shuffle with cohosted IRIS, Ollama |
 | VMware Fusion / iMac | Windows 11, Ubuntu target, Caldera |
 
+Both Windows 11 and the Ubuntu target are domain members. Ubuntu's Linux identity integration is documented in the [join walkthrough](../../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md); a Wazuh agent on that target has not yet been verified.
+
 Ollama is still on Proxmox in the latest integration tests. The planned iMac move is not shown as completed.
 
 ## Observed paths
@@ -20,6 +22,7 @@ Ollama is still on Proxmox in the latest integration tests. The planned iMac mov
 | Path | Recorded validation |
 |---|---|
 | Windows 11 ↔ DC01 | DNS discovery, domain join and domain-user sign-in |
+| Ubuntu target ↔ DC01 | realmd/SSSD domain join; AD-user/group resolution, password authentication and automatic home creation |
 | WIN11-SOC / DC01 → Wazuh | Both agents Active; endpoint and authentication telemetry |
 | Windows Sysmon → archive pipeline | Manager JSON archives → Filebeat → indexer → Discover |
 | Caldera / Linux target | Working agent/session checks and blue-team response ability results |

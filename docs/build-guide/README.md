@@ -18,7 +18,7 @@ My case studies describe actual test results. These guides explain reproduction 
 | 09 | [Live Linux automation](09-live-automation.md) | Earlier real-event integration |
 | 10 | [Caldera platform](10-caldera.md) | Initial UI/platform setup |
 | 11 | [Validation](11-validation.md) | Maintenance checkpoints |
-| 12 | [AD DS and Windows recovery](12-active-directory.md) | Rebuild, domain setup and identity test prerequisites |
+| 12 | [AD DS and Windows/Linux joins](12-active-directory.md) | Server rebuild, Windows join, [Ubuntu realmd/SSSD walkthrough](../../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md) and identity tests |
 | 13 | [Archive indexing](13-archive-indexing.md) | Search benign Sysmon events |
 | 14 | [Caldera and SSH access](14-caldera-and-tunnels.md) | Training and transport checkpoints |
 | 15 | [IRIS/Ollama workflow](15-iris-ollama-workflow.md) | Latest synthetic workflow and unfinished validation stage |

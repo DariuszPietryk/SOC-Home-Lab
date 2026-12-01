@@ -12,6 +12,12 @@ The images contain generic technical role labels, built-in account names, rule I
 
 The original evidence-review manifest remains separate; its exact earlier bytes are not replaced by the dated list. The combined current repository was checked against both review manifests, retaining the seven earlier images alongside the seven new selections. Prior Git history is outside this file review.
 
+## Domain-integration follow-up
+
+I rechecked the later Ubuntu results before updating its status. The public walkthrough records the successful realmd/SSSD join, AD authentication/groups, Servers OU and automatic home creation using local prompts and generic role labels. It includes no actual domain name, account principal, SID, private address, password or captured home-directory path. The identity screenshots stay private because they contain those identifiers. No additional screenshot is included in this correction.
+
+The current inventory and status pages distinguish that completed domain integration from Ubuntu Wazuh enrollment, which has not been verified. The Ollama notes also distinguish the later 1.7B configuration text from an independently recorded active base model.
+
 ## Check scope
 
 Publication checking covers text patterns, allowed file types, relative links, syntax and exact hashes of registered images. It cannot establish every possible secret is absent or validate live infrastructure. The latest source records end before the final Python-note write is verified, and the documentation preserves that limitation.

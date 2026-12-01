@@ -7,6 +7,7 @@
 - [x] Original PowerShell child-rule positive test, synthetic Shuffle workflow and earlier real Linux-event forwarding.
 - [x] Caldera agent/transport training and a blue-team response exercise with successful response ability results.
 - [x] Fresh Windows Server build directly on Proxmox; AD DS/DNS and Windows domain join.
+- [x] Ubuntu realmd/SSSD domain join; Servers OU, AD-user authentication/groups and automatic home-directory creation verified.
 - [x] DC01 Wazuh enrollment and controlled failed-login/account-lockout detection tests.
 - [x] Ordinary Sysmon Event 1/5 searchable through JSON archives and Filebeat.
 - [x] Existing encoded PowerShell rule `100101` retest and duplicate experimental-rule cleanup.
@@ -26,7 +27,8 @@
 
 - [ ] Run/record the original PowerShell negative test and broader false-positive cases.
 - [ ] Correlate the specific Caldera response exercise with Wazuh telemetry/detections.
-- [ ] Verify Ubuntu AD integration and Wazuh enrollment.
+- [ ] Enroll the already domain-joined Ubuntu target in Wazuh and verify fresh Linux authentication/security events.
+- [ ] Record the active Ollama base model and custom-model metadata before the next benchmark.
 - [ ] Define archive retention and monitor storage/index growth.
 - [ ] Revalidate temporary adapter removal and intended home/management deny paths.
 - [ ] Complete and test controlled routing between intended lab zones.

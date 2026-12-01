@@ -1,12 +1,12 @@
 # Lab 05 — Building Active Directory and validating identity detections
 
-[Home](../../README.md) · [Domain setup](../../docs/build-guide/12-active-directory.md) · [Test procedure](REPRODUCTION.md)
+[Home](../../README.md) · [Domain setup](../../docs/build-guide/12-active-directory.md) · [Identity test procedure](REPRODUCTION.md) · [Ubuntu join steps](LINUX_DOMAIN_JOIN.md)
 
-**Detection tests:** 27 November 2026. **Platform:** Windows Server 2025 on Proxmox, Windows 11 on VMware Fusion, Wazuh.
+**Detection tests:** 27 November 2026. **Platform:** Windows Server 2025 on Proxmox; Windows 11 and Ubuntu on VMware Fusion; Wazuh.
 
 ## Objective
 
-I wanted a working domain environment that generated useful authentication telemetry, then to prove that failed sign-ins and account lockouts reached the SIEM.
+I wanted Windows and Linux systems to use the same lab directory, then to prove that Windows failed sign-ins and account lockouts reached the SIEM. I checked domain integration separately from monitoring so that joining a system did not imply its events were already collected.
 
 ## From an unhealthy guest to a clean DC
 
@@ -28,6 +28,14 @@ I created lab OUs, groups and test users, configured Windows 11 to use the lab D
 
 The DC agent installer was transferred through an ISO after resolving macOS file-access permissions. That avoided leaving the DC's temporary download adapter connected. The domain name, user principals and credentials remain private.
 
+## Adding Ubuntu to the same directory
+
+I joined UBUNTUTARGET to AD using realmd and SSSD after checking the DC-backed DNS path, discovery and time. I confirmed SSSD was running and that an ordinary domain account resolved with its expected domain and lab analyst groups. On DC01, I verified the computer object and moved it into my Servers OU.
+
+I then tested an actual password login with the domain user. Authentication succeeded, but the first session warned that its home directory did not exist. I enabled automatic creation with `sudo pam-auth-update --enable mkhomedir`, opened a fresh domain-user session and confirmed the home directory, ownership and group memberships. This completed the Ubuntu domain-integration milestone.
+
+One troubleshooting mistake was running `Get-ADComputer` in the Ubuntu shell. That check belongs in PowerShell on the DC or an authorised Windows host with the AD module. The [step-by-step Ubuntu walkthrough](LINUX_DOMAIN_JOIN.md) labels the execution location for each command. Its identity screenshots contain private account/domain details, so I have kept them out of the public evidence.
+
 ## Identity detection results
 
 I first used a controlled failed logon, then a dedicated disposable lockout account. The lab policy recorded a threshold of five and a ten-minute duration. I did not test against the administrator account.
@@ -47,4 +55,4 @@ A remaining Authentication success filter initially hid the failed logons. Remov
 
 ## Current boundary
 
-WIN11-SOC and DC01 were Active in Wazuh. Ubuntu SSH/connectivity worked, but its AD join and Wazuh deployment are not yet verified. Broader GPO coverage, recovery testing and the remaining identity scenarios are future work.
+Windows 11 and Ubuntu are both domain joined in my recorded tests. WIN11-SOC and DC01 were Active in Wazuh; the Ubuntu target's Wazuh enrollment and Linux-event collection have not yet been verified. Broader GPO coverage, recovery testing and the remaining identity scenarios are future work.

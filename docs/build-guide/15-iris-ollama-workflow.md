@@ -9,7 +9,7 @@ This describes the implemented setup sequence and the exact stopping point. It i
 1. On VM 120, inspect CPU/RAM/storage and merged Netplan configuration. My duplicate address persisted because a backup still ended in `.yaml`; a runtime deletion alone would not prevent reload.
 2. Deploy the official IRIS 2.4.29 release as a separate Compose project alongside Shuffle, using non-conflicting ports, private secrets and persistent volumes. Verify both stacks under measured load rather than treating a suggested allocation as a minimum guarantee.
 3. Create a dedicated IRIS integration account, appropriate alert permissions and customer access. Keep the key in private integration configuration. Resolve actual destination/customer/enum IDs locally, not from example numbers.
-4. Deploy Ollama on the separate VM, download a small model during a controlled window and verify a local request. My later custom model used Qwen3 1.7B. Restrict the API to the intended lab source; the API is not made safe by merely choosing a private address.
+4. Deploy Ollama on the separate VM, download a small model during a controlled window and verify a local request. My initial listing confirms Qwen3 0.6B. Later custom-model configuration notes use Qwen3 1.7B; record `ollama list` and `ollama show soc-l1-analyst` locally to confirm the actual active model before comparing performance. Restrict the API to the intended lab source; the API is not made safe by merely choosing a private address.
 5. Verify temporary adapters/default routes and desired firewall policy after downloads. The planned VMware move must be retested rather than inferred from the purchased RAM.
 
 ## Synthetic integration sequence

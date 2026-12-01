@@ -30,10 +30,10 @@ IRIS is an application stack on VM 120. It is not an additional VM. CPU/model in
 | VM | Purpose | Latest documented status |
 |---|---|---|
 | Windows 11 / WIN11-SOC | Domain-joined endpoint; Sysmon and Wazuh | Domain sign-in, rename/OU placement and event visibility validated |
-| Ubuntu target | Linux emulation/response target | Lab connectivity and SSH through Proxmox worked; Caldera training used Linux targets |
+| Ubuntu target / UBUNTUTARGET | Domain-joined Linux member and emulation/response target | realmd/SSSD join, AD-user authentication/group resolution, Servers OU placement and automatic home creation validated; lab SSH worked |
 | MITRE Caldera | Training, emulation and response exercises | Agent/session work and blue response ability results recorded |
 
-Ubuntu's AD join and Wazuh-agent deployment were discussed but are not demonstrated complete. Open WebUI was proposed; a completed deployment is not recorded. CyberChef was discussed and remains planned.
+Ubuntu's domain integration is complete in the recorded tests; its Wazuh-agent enrollment and Linux security-event collection remain unverified. The [Ubuntu join walkthrough](../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md) explains my setup and checks. Open WebUI was proposed; a completed deployment is not recorded. CyberChef was discussed and remains planned.
 
 ## Replaced and planned systems
 

@@ -1,4 +1,4 @@
-# 12 — Windows Server recovery and domain setup
+# 12 — Windows Server recovery and Windows/Linux domain setup
 
 [Guide index](README.md) · [Case study](../../labs/05-active-directory-detections/README.md)
 
@@ -59,6 +59,12 @@ Add-Computer -DomainName $LabDomain -Credential (Get-Credential) -Restart
 
 After the planned restart, verify membership and normal-user identity in a non-elevated shell. Test an elevated shell separately. Onboard the DC to Wazuh using a compatible, verified installer and the manager's private address; confirm its service and manager-side Active status. My installer was transferred via a temporary ISO rather than giving the final DC general internet access.
 
-Follow the [identity-test runbook](../../labs/05-active-directory-detections/REPRODUCTION.md) for controlled failures/lockout and cleanup. The Ubuntu AD join and agent are still future work.
+Follow the [identity-test runbook](../../labs/05-active-directory-detections/REPRODUCTION.md) for controlled failures/lockout and cleanup.
+
+## Ubuntu domain member
+
+I also joined the VMware Ubuntu target using realmd/SSSD, moved its computer object into the Servers OU and tested a normal AD account. Identity/group lookup and password authentication worked. The first login revealed a missing home directory; enabling `pam_mkhomedir` and logging in again confirmed home creation and correct ownership.
+
+The [Ubuntu domain-join walkthrough](../../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md) includes DNS/time prerequisites, installation, discovery/join commands, DC-side OU placement and separate identity/login/home checks. Its domain integration is a completed milestone in my lab. Enrolling that target in Wazuh and verifying Linux security telemetry remain separate work.
 
 Reference: [Microsoft AD DS installation](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-).
