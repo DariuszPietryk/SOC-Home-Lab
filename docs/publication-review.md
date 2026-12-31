@@ -1,5 +1,17 @@
 # Public evidence and privacy review
 
+## December branch review - 31 December 2026
+
+The full proposed tree was compared with the recovered main-branch baseline. New material describes lab roles, dated results, generic procedures and synthetic reference examples. It includes no customer dataset, raw event/export, private report, actual token/key, private address/domain, device identifier, generated Velociraptor configuration or model weight.
+
+No new screenshot was published. Selected source pages were inspected privately, and the 14 existing reviewed image hashes are preserved. Sensitive source PDFs, forensic results and operational scripts/configuration stay outside the branch.
+
+The update expands `.gitignore` and file-pattern checking for PKI, service tokens, packaged/repacked installers, VM/runtime data, AI models and private databases/reports. `.gitignore` does not remove tracked files or revoke an exposed credential. The final proposed tree and changed paths were reviewed before preparing the commit payloads. The [December validation record](december-review.md) lists the checks and their limits.
+
+Offline reference tests cover raw/live envelopes, ID mismatches, malformed input, evidence preservation, valid severity bounds and fail-closed endpoint/time scope. XML/JSON/link/image checks and Bash syntax checks are separate from live infrastructure testing. New PowerShell aids are reviewed text; they were not run on the lab during this publication update. See the [comparison review](december-review.md) for source coverage and limitations.
+
+
+
 [Home](../README.md) · [Security policy](../SECURITY.md)
 
 ## Update review — 29 November 2026

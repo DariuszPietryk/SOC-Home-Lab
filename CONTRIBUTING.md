@@ -9,7 +9,7 @@ I maintain this repository as a record of my ongoing SOC lab work. Each exercise
 New experiments use the next unused numbered folder under `labs/`. The [exercise template](templates/new-exercise/README.md) provides the starting structure:
 
 ```bash
-cp -R templates/new-exercise labs/04-short-name
+cp -R templates/new-exercise labs/13-short-name
 ```
 
 The example number is only appropriate while it remains unused. Each lab records:
@@ -24,12 +24,13 @@ Rules belong in `detections/` or an existing exercise's `rules/` folder; harmles
 
 ## Evidence and privacy
 
-Public configuration uses placeholders. Live configuration, raw telemetry, credentials, agent keys, private addressing and VM exports remain outside the repository. New screenshots require full-resolution visual and metadata review before their path and SHA-256 are registered in `docs/reviewed-images.json`.
+Public configuration uses placeholders. Live configuration, raw telemetry, credentials, agent keys, private addressing and VM exports remain outside the repository. New screenshots require full-resolution visual and metadata review before their path and SHA-256 are registered in `a dated `docs/reviewed-images*.json` manifest`.
 
 The review hash identifies exact approved bytes; it does not redact an image or guarantee privacy. The [publication checker](scripts/check_repo.py) verifies the documented file checks:
 
 ```bash
 python3 scripts/check_repo.py
+python3 -m unittest discover -s tests -v
 ```
 
 ## Historical results

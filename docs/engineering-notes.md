@@ -39,3 +39,27 @@ Ollama was slow on the small CPU VM. Individual-action tests and missing retaine
 The small model sometimes chose the expected label while inventing supporting evidence. It also overclassified an incomplete-evidence PowerShell test. Proper parsing, evidence checks, measured performance and an analyst-review path matter more than an attractive prompt or a larger RAM allocation.
 
 The current Python output is deliberately a hardcoded smoke test. I have not yet implemented the real validator or verified its final note in IRIS. That limitation is part of the project result, not something to hide behind a finished workflow canvas.
+
+## Preserve ingestion independently of AI
+
+I changed the sequence so IRIS receives original detection evidence first. The model enriches that existing record. When the AI gateway stopped, the alert, asset and indicators remained available. Recovery updated the same record rather than creating another one.
+
+## Distinguish duplicate identities
+
+The live alert reference uses manager plus event ID. A rule, host, PID or hash can recur and is not an ingestion identity. Separately, process investigation uses host plus ProcessGuid and a time window. I initially investigated file/network events from a parent shell; those did not establish the encoded child made the connection.
+
+## Test permissions outside the prompt
+
+The Indexer returned permitted endpoint documents and hid manager documents even when the query did not supply the endpoint filter. Administration was denied separately. SSH tests rejected a remote command and an unapproved forwarding destination. These controls matter more than telling the model to behave. Write/delete denial and a wrong-pin test still need their own evidence.
+
+## Use the right worker for the right job
+
+The interactive ADK orchestrator delegated to specialists. For automated reports I used deterministic evidence collection and supplied a bounded bundle to the model. IRIS discovery, queue state, evidence collection and report generation have separate roles. A report completing in one demonstration is not proof of correct analysis or outage recovery.
+
+## Be explicit about temporary exceptions
+
+The guard and renewed service certificates needed proper extensions for newer client verification. The legacy Indexer CA still required a scoped strict-format exception with chain/hostname validation and pinning. That compatibility measure needs maintenance and a replacement plan. Signing-key custody and temporary signing copies also need review.
+
+## Change one variable in a detection control
+
+My December encoded/plain tests initially changed the user and integrity level too. The positive match is useful evidence, but the pair is not a controlled benchmark. I documented the limitation and added a same-user/same-payload reproduction aid rather than claiming the missing retest had already passed.

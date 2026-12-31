@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 - December lab progress
+
+- Updated the portfolio for the recorded lab results through 29 December, with five new case studies and practical guides.
+- Replaced the retired CPU-VM AI placement with the dedicated Ubuntu host, dual GPUs, model SSD and Pi management; added Velociraptor VM 140 to the inventory.
+- Recorded startup, private PKI, live guarded ingestion, native IRIS enrichment, concurrent duplicate tests and AI recovery.
+- Documented restricted evidence access, ADK specialist/orchestrator tests and the scoped queued local-report demonstration.
+- Added Velociraptor enrolment/process collection and December detector/ProcessGuid telemetry findings while retaining unfinished response/correlation work.
+- Added sanitised offline contract/scope examples, negative tests and harmless reproduction aids; preserved existing detectors/tests and reviewed images.
+- Expanded ignore rules and publication checks for credentials, PKI, forensic exports, model files and private state.
+- Prepared logical commits on `lab-update-december-2026` for pull-request review; main remains the stable version.
+
 ## 2026-11-29 — Ubuntu domain integration and portfolio walkthrough
 
 - Corrected Ubuntu domain membership after reviewing the later verification results: realmd/SSSD join, AD-user/group resolution, password authentication, Servers OU placement and PAM home creation passed.

@@ -21,6 +21,11 @@ My case studies describe actual test results. These guides explain reproduction 
 | 12 | [AD DS and Windows/Linux joins](12-active-directory.md) | Server rebuild, Windows join, [Ubuntu realmd/SSSD walkthrough](../../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md) and identity tests |
 | 13 | [Archive indexing](13-archive-indexing.md) | Search benign Sysmon events |
 | 14 | [Caldera and SSH access](14-caldera-and-tunnels.md) | Training and transport checkpoints |
-| 15 | [IRIS/Ollama workflow](15-iris-ollama-workflow.md) | Latest synthetic workflow and unfinished validation stage |
+| 15 | [November IRIS/Ollama prototype](15-iris-ollama-workflow.md) | Historical synthetic workflow |
+| 16 | [Operations and PKI](16-operations-and-pki.md) | Startup dependencies, access, Pi management and trust |
+| 17 | [Resilient live ingestion](17-resilient-ingestion.md) | Normalisation, guard, enrichment, recovery and cutover checks |
+| 18 | [DARO investigation](18-daro-investigation.md) | Read restrictions, scope, queue and report verification |
+| 19 | [Velociraptor](19-velociraptor.md) | Server, client package and first collection |
+| 20 | [Process correlation](20-process-correlation.md) | Detector controls, Sysmon and archive validation |
 
 Steps 00–11 document the earlier baseline. The newer case studies and dated status pages supersede older inventory/completion statements, while preserving those exercise results.
