@@ -1,0 +1,22 @@
+# Structure only: substitute private endpoints and accounts locally.
+# Merge with existing private configuration; do not install unchanged.
+# Keep normal host-key verification and independently compare new fingerprints.
+Host proxmox
+    HostName REPLACE_WITH_MANAGEMENT_ADDRESS
+    User REPLACE_WITH_MANAGEMENT_USER
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/REPLACE_WITH_PRIVATE_KEY_FILENAME
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host velociraptor-web
+    HostName REPLACE_WITH_DFIR_LAB_ADDRESS
+    User REPLACE_WITH_DFIR_SSH_USER
+    ProxyJump proxmox
+    LocalForward 127.0.0.1:8890 127.0.0.1:8889
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+# Existing Wazuh, Shuffle, IRIS and Caldera aliases remain in the private file.
+# Do not reuse the Caldera GUI's local port for Velociraptor's local listener.

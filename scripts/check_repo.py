@@ -15,8 +15,8 @@ for p in ROOT.rglob('*'):
 expected=set()
 if args.update_bundle:
  expected=set(json.loads((ROOT/'docs/update-baseline-2026-11-29.json').read_text())['existing_files'])
-blocked_ext={'.pdf','.docx','.zip','.tar','.tgz','.vmdk','.vdi','.qcow2','.vhd','.vhdx','.ova','.ovf','.iso','.log','.pcap','.pcapng','.pem','.key','.p12','.pfx','.kdbx'}
-blocked_names={'.env','client.keys','local.yml','ossec.conf','filebeat.yml','archives.json','alerts.json','wazuh-passwords.txt','wazuh-install-files.tar','.DS_Store'}
+blocked_ext={'.pdf','.docx','.zip','.tar','.tgz','.vmdk','.vdi','.qcow2','.vhd','.vhdx','.ova','.ovf','.iso','.log','.pcap','.pcapng','.pem','.key','.p12','.pfx','.kdbx','.crt','.cer','.csr','.srl','.pub','.msi','.deb','.rpm','.exe','.sqlite3','.gguf','.safetensors','.onnx','.pt','.pth','.7z','.gz','.xz','.vmsn','.vmem','.vmss','.nvram','.vmx','.dmp','.evtx','.ovpn','.jsonl','.ndjson','.har'}
+blocked_names={'.env','client.keys','local.yml','ossec.conf','filebeat.yml','archives.json','alerts.json','wazuh-passwords.txt','wazuh-install-files.tar','.DS_Store','server.config.yaml','client.config.yaml','known_hosts','authorized_keys','credentials','credentials.json','secrets.json','secrets.yaml','secrets.yml','token'}
 patterns={
  'private home path':r'/(?:Users|home)/[A-Za-z0-9._-]+/',
  'MAC identifier':r'(?i)(?<![a-f0-9])(?:[a-f0-9]{2}:){5}[a-f0-9]{2}(?![a-f0-9])',
@@ -31,10 +31,15 @@ patterns={
  'live hook':r'/api/v1/hooks/(?!REPLACE_WITH_PRIVATE_ID|YOUR_|<|\[|\{)[A-Za-z0-9_-]{12,}',
  'credential-like assignment':r"""(?i)\b(?:password|passwd|api[_-]?key|access[_-]?token|secret)\s*[:=]\s*["']?(?!REPLACE|YOUR_|PRIVATE|EXAMPLE|PLACEHOLDER)[A-Za-z0-9+/=_-]{16,}""",
 }
+patterns.update({
+ 'credential in URL':r'https?://[^/\s:@]+:[^/\s@]+@',
+ 'literal authorization value':r'(?i)authorization[\"\']?\s*[:=]\s*[\"\']?(?:bearer|basic)\s+(?!YOUR_|REPLACE_|PRIVATE_|EXAMPLE_|PLACEHOLDER)[A-Za-z0-9._+/=-]{20,}',
+})
 text_ext={'.md','.txt','.xml','.json','.svg','.py','.ps1','.sh','.example','.yaml','.yml'}
 for p in files:
  rel=p.relative_to(ROOT).as_posix()
- if p.suffix.lower() in blocked_ext or p.name in blocked_names or (p.name.startswith('.env.') and p.name!='.env.example'):errors.append(f'{rel}: excluded file type/name')
+ if any(part in {'private','raw-evidence','reports','collections','state','models','.ssh','.aws'} for part in p.relative_to(ROOT).parts):errors.append(f'{rel}: private/runtime directory')
+ if p.suffix.lower() in blocked_ext or p.name in blocked_names or p.name.endswith(('.token','.password','.credentials','.db-wal','.db-shm','.sqlite-wal','.sqlite-shm')) or (p.name.startswith('.env.') and p.name!='.env.example'):errors.append(f'{rel}: excluded file type/name')
  if p.suffix in text_ext or p.name=='.gitignore':
   s=p.read_text()
   if rel!='scripts/check_repo.py':

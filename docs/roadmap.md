@@ -1,38 +1,53 @@
 # Roadmap
 
-[Home](../README.md)
+[Home](../README.md) · [Current status](current-deployment.md)
 
-## Completed, dated milestones
+## Completed recorded milestones
 
-- [x] Original PowerShell child-rule positive test, synthetic Shuffle workflow and earlier real Linux-event forwarding.
-- [x] Caldera agent/transport training and a blue-team response exercise with successful response ability results.
-- [x] Fresh Windows Server build directly on Proxmox; AD DS/DNS and Windows domain join.
-- [x] Ubuntu realmd/SSSD domain join; Servers OU, AD-user authentication/groups and automatic home-directory creation verified.
-- [x] DC01 Wazuh enrollment and controlled failed-login/account-lockout detection tests.
-- [x] Ordinary Sysmon Event 1/5 searchable through JSON archives and Filebeat.
-- [x] Existing encoded PowerShell rule `100101` retest and duplicate experimental-rule cleanup.
-- [x] IRIS on the Shuffle VM; stored synthetic alert; basic Ollama API call and simple model-name mapping.
-- [x] Hardcoded Python action smoke test, explicitly `TEST_ONLY`.
+- [x] Proxmox/VMware foundation, original encoded PowerShell detector and earlier real Linux-event forwarding.
+- [x] Fresh DC build; Windows and Ubuntu domain integration; Windows failed-login/lockout tests.
+- [x] Caldera training and later controlled Windows endpoint detection exercise.
+- [x] Sysmon archive visibility, with later PowerShell file/network telemetry verified in the manager archive.
+- [x] Dedicated physical AI host, Open WebUI, dual-GPU tests and dedicated model SSD; old Proxmox Ollama VM retired.
+- [x] Core startup/tunnel improvements, private PKI and reported Pi-based wake/shutdown management.
+- [x] Evidence-first IRIS ingestion, deterministic severity and native assets/observables even with AI offline.
+- [x] Persistent ingestion guard, concurrent duplicate test, live HTTPS and bounded AI enrichment recovery.
+- [x] Restricted evidence readers, interactive ADK specialist/orchestrator tests and historical authentication pivots.
+- [x] Scoped investigation plan, durable queue, discovery/worker timers and local report demonstration.
+- [x] Velociraptor server, Windows client and first manual process collection.
 
-## Current priority — finish the evidence path
+## Current detection work
 
-- [ ] Verify the Python-generated test note is actually stored in IRIS after the latest mapping.
-- [ ] Replace the hardcoded model prompt and synthetic Python output with real data processing.
-- [ ] Parse and validate model JSON, field types, allowed verdicts and supporting evidence independently.
-- [ ] Test malformed/contradictory/unsupported responses and API/timeouts with human-review fallback.
-- [ ] Serialize validated notes safely, map severity correctly and prevent duplicate records.
-- [ ] Test automatic forwarding of a new Windows detection into the updated workflow.
+- [ ] Reconcile occupied/reserved IDs before adopting proposed `100103`-`100105` detectors.
+- [ ] Complete the same-user, same-payload encoded/plain control retest.
+- [ ] Build/test process/file/network correlation using endpoint, ProcessGuid and bounded time.
+- [ ] Test cross-host/PID reuse, event order, timeouts and benign lookalikes.
+- [ ] Validate alert levels and explicitly add approved new rules to the current forwarding selector.
 
-## Next lab iterations
+## Investigation and response
 
-- [ ] Run/record the original PowerShell negative test and broader false-positive cases.
-- [ ] Correlate the specific Caldera response exercise with Wazuh telemetry/detections.
-- [ ] Enroll the already domain-joined Ubuntu target in Wazuh and verify fresh Linux authentication/security events.
-- [ ] Record the active Ollama base model and custom-model metadata before the next benchmark.
-- [ ] Define archive retention and monitor storage/index growth.
-- [ ] Revalidate temporary adapter removal and intended home/management deny paths.
-- [ ] Complete and test controlled routing between intended lab zones.
-- [ ] Verify iMac RAM installation before any Ollama VMware move; rebenchmark/test after migration.
-- [ ] Add deterministic PowerShell decoding; CyberChef integration remains proposed.
+- [ ] Fix MCP deep investigation and add narrowly scoped Velociraptor evidence tools.
+- [ ] Add evidence-backed privilege, asset and time-of-week context; define working-hours baseline/timezone.
+- [ ] Evaluate unsupported MITRE mappings, fabricated evidence and missing-data behaviour.
+- [ ] Publish V2 reports to IRIS through a separately controlled writer; verify actual stored output.
+- [ ] Complete a documented case-escalation demonstration.
+- [ ] Implement human-approved test-account containment and restore with target validation/audit.
+- [ ] Implement endpoint isolation/release and verify telemetry plus recovery.
 
-A production-ready autonomous AI analyst, automated closure and an installed 64 GB iMac/VMware AI guest are not completed milestones. The working goal is a reliable, explainable, analyst-reviewed lab workflow.
+## Reliability, access and storage
+
+- [ ] Test actual Shuffle/IRIS delivery outages and discovery/backlog recovery.
+- [ ] Test queue lease expiry, crash boundaries, retry exhaustion and orphaned reports.
+- [ ] Improve protection against concurrent analyst changes in the AI retry path.
+- [ ] Validate severity boundaries; the earlier prototype accepted 16 although Wazuh's scale ends at 15.
+- [ ] Replace the legacy Indexer CA compatibility exception; confirm wrong-pin rejection.
+- [ ] Independently verify Indexer write/delete denial using a safe test plan.
+- [ ] Review signing-key custody and temporary signing copies used during certificate repair.
+- [ ] Test complete remote cold start, iMac VPN reliability and Windows automatic startup.
+- [ ] Review Caldera management access, temporary adapters, IPv6 and intended deny paths.
+- [ ] Verify Ubuntu Wazuh enrolment and Linux authentication telemetry.
+- [ ] Monitor archives, queue/report retention and Proxmox root-versus-VM storage.
+
+## Later ideas
+
+An isolated analysis range, deterministic decoding service/CyberChef, lightweight vulnerability scanning, Strix and garak remain proposals. Introduce them only with defined scope and measurable tests. A full command suite, central SSO and a 64 GB iMac configuration are not completed milestones.

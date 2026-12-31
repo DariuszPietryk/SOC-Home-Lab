@@ -2,7 +2,9 @@
 
 [Home](../../README.md) · [Setup and checkpoints](../../docs/build-guide/15-iris-ollama-workflow.md)
 
-**Status:** in progress, updated 29 November 2026. **Scope:** synthetic alert/API tests and a Python action smoke test.
+**Historical snapshot:** 29 November 2026. **Scope:** synthetic alert/API tests and a Python action smoke test.
+
+> December follow-up: [Lab 09](../09-resilient-live-ingestion/README.md) records the working live ingestion/recovery path, and [Lab 10](../10-daro-v2-investigation/README.md) records investigations on the dedicated AI host. The fixed-output test below is retained as an earlier milestone.
 
 ## Objective
 
@@ -32,7 +34,7 @@ Ollama remains on Proxmox in the latest tests. Moving it to the iMac after a RAM
 
 The cleanup UI had been set to None during the missing-results investigation. That did not establish a cleanup setting as the root cause. Inspecting the actual webhook execution was more useful than repeatedly changing that setting.
 
-## Latest configured workflow
+## November configured workflow
 
 ![Four-node workflow canvas](evidence/workflow-canvas.png)
 
@@ -48,7 +50,7 @@ One test selected the expected high-level verdict but invented a change referenc
 
 The proposed labels are `BENIGN`, `NEEDS_SECOND_OPINION` and `SUSPECTED_COMPROMISE`. None alone authorises automatic closure. Prompt instructions and valid JSON are not substitutes for checking evidence and the orchestration code.
 
-## Current stopping point
+## Stopping point on 29 November 2026
 
 The final full run showing the Python-generated note actually stored in IRIS has **not** been verified after the latest mapping. The node still returns synthetic data and the model request still uses a fixed prompt. Dynamic Windows detection → validated model assessment → stored IRIS finding is therefore unfinished.
 

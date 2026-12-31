@@ -27,3 +27,11 @@ An exposed credential must be revoked or rotated, then removed from published ma
 ## Operational boundaries
 
 Administrative services are restricted to intended management paths. Allowed and denied routes require explicit tests before emulation; a failed ping does not prove isolation. Temporary raw-event archiving and outbound update access are returned to their intended settings after diagnosis.
+
+## December AI and forensic material
+
+I keep customer data, private knowledge sources, generated Velociraptor configuration/installers, API credentials, model weights, raw collections, SQLite databases and actual investigation reports outside the public tree. Public contract/scope examples and fixtures are synthetic and are labelled separately from executed lab work.
+
+The current AI tools use separate read identities and bounded evidence. Human approval remains a prerequisite for future response; integrated account/endpoint remediation is not implemented. The documented Indexer TLS compatibility exception retains chain/hostname checks and a private leaf pin while compliant CA replacement remains open.
+
+No new December screenshot was selected for publication. Relevant source views were inspected privately; the 14 previously reviewed images remain unchanged. Review of the final proposed tree does not establish that every historical object, chat attachment or running host is free of sensitive information.

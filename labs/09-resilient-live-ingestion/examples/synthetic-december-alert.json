@@ -1,0 +1,9 @@
+{
+  "id": "synthetic-december-001",
+  "timestamp": "2026-12-01T10:00:00+00:00",
+  "manager": {"name": "LAB-MANAGER"},
+  "agent": {"id": "001", "name": "WIN11-SOC"},
+  "rule": {"id": "100101", "level": 13, "description": "Synthetic portfolio contract test"},
+  "data": {"win": {"system": {"eventID": "1"}, "eventdata": {"processGuid": "SYNTHETIC-PROCESS-A", "processId": "100", "commandLine": "Write-Output 'SYNTHETIC_ONLY'"}}},
+  "test": true
+}

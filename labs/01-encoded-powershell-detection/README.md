@@ -67,3 +67,7 @@ The [numbered guide](../../docs/build-guide/07-detection.md) covers rule install
 This is a narrow extension of rule `92057`, not a standalone detector for all encoded PowerShell. The initial mismatch's single root cause was not conclusively isolated. Negative testing and false-positive assessment remain open, as do tests of additional command-line patterns.
 
 My next iteration is to run and record the negative case, inspect the matched process/parent fields, and characterise the detector's actual coverage.
+
+## December follow-up
+
+The [29 December retest](FOLLOW_UP_2026-12-29.md) records a further positive match and the limitations of its initial negative control. [Lab 12](../12-process-guid-correlation/README.md) covers the related file/network telemetry work.
