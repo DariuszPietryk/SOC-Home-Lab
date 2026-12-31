@@ -2,7 +2,9 @@
 
 [Guide index](README.md) · [Case study](../../labs/07-iris-ollama-triage/README.md)
 
-This describes the implemented setup sequence and the exact stopping point. It is not a claim that a finished AI validator or autonomous response system exists.
+**Historical guide - November 2026.** For the later implementation use [guide 17](17-resilient-ingestion.md) and [guide 18](18-daro-investigation.md).
+
+This describes the November setup sequence and its stopping point. It is not a claim that a finished AI validator or autonomous response system exists.
 
 ## Platform setup and access
 
