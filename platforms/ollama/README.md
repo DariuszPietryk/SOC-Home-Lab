@@ -1,13 +1,17 @@
-# Ollama — Local triage experiment
+# Ollama and the dedicated DARO AI host
 
-[Home](../../README.md) · [Workflow case study](../../labs/07-iris-ollama-triage/README.md)
+[Home](../../README.md) · [Inventory](../../architecture/inventory.md) · [V2 investigation case](../../labs/10-daro-v2-investigation/README.md)
 
-I deployed Ollama on Proxmox VM 130, downloaded Qwen3 0.6B and tested a custom `soc-l1-analyst`. Later configuration notes specify Qwen3 1.7B; the active custom model's runtime base still needs a recorded metadata check. Shuffle can call the lab API. One recorded request took around two minutes on the CPU VM.
+I moved local inference from the small Proxmox VM to a dedicated Ubuntu host. It now has an RTX 4060 Ti 16 GB and RTX 3060 12 GB. Both contributed to recorded inference and passed the observed VRAM tests. The CPU and system RAM are not specified in the reviewed record.
 
-![Initial small-model download and local listing](evidence/initial-qwen-model.png)
+I migrated model storage to a dedicated ext4 1 TB SSD at `/srv/daro-ai/models`, preserved the original copy for rollback and added mount dependencies. The recorded V1 model is `daro-soc:latest`; V2 uses the recorded `qwen3.6:27b` identifier. Those are lab observations, not claims about current upstream releases or benchmark quality.
 
-This image records the `qwen3:0.6b` download/listing stage. It does not confirm the later custom model's active base or a VMware migration. Its displayed model digest is an image/model identifier, not a credential.
+Open WebUI is deployed for interactive models/knowledge. The later Ollama listener is loopback-only; an authenticated HTTPS gateway exposes the approved SOC triage path. Open WebUI workspace knowledge is not automatically included when Shuffle calls the underlying model through its API.
 
-I observed unsupported evidence details and overclassification in model responses. The model is not a reliable autonomous incident authority. Independent parsing/evidence checks are planned, and the latest Python node is only a hardcoded output test.
+Interactive ADK agents and the automated evidence-bundle/report path are documented separately in [Lab 10](../../labs/10-daro-v2-investigation/README.md). Unsupported evidence, risk context and MITRE conclusions still require analyst review.
 
-Moving Ollama to a VMware guest after the iMac memory upgrade is planned; the later integration still used VM 130. Open WebUI was proposed but is not documented as deployed. Current live software patch versions should be checked locally rather than inferred from older notes.
+## Earlier CPU prototype
+
+![November small-model listing](evidence/initial-qwen-model.png)
+
+This is the original Qwen3 0.6B listing on the retired CPU VM. It supports that historical stage, not the current GPU deployment. The November smoke test is retained in [Lab 07](../../labs/07-iris-ollama-triage/README.md). Proxmox VM 130 was removed; the earlier VMware migration plan was superseded.

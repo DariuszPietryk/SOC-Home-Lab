@@ -1,44 +1,61 @@
 # Current documented architecture
 
-[Home](../../README.md) · [Inventory](../inventory.md) · [Network policy](../network-policy.md)
+[Home](../../README.md) · [Inventory](../inventory.md) · [Network paths](../network-policy.md)
 
-**Updated: 29 November 2026.** I run the infrastructure on Proxmox and the endpoint/emulation VMs on VMware Fusion. The diagram separates validated test connections from the unfinished AI validation stage.
+**Updated: 31 December 2026; latest recorded results: 29 December.** I keep infrastructure on Proxmox, endpoints/emulation on VMware, AI work on a dedicated Ubuntu host and wake/shutdown management on a Raspberry Pi.
 
-![Current SOC lab topology](current-topology.svg)
+![Host and service placement](current-topology.svg)
 
-## Host placement
+## Service placement
 
-| Host | Workloads |
+| Host | Current workloads |
 |---|---|
-| Proxmox | DC01, Wazuh, Shuffle with cohosted IRIS, Ollama |
-| VMware Fusion / iMac | Windows 11, Ubuntu target, Caldera |
+| Proxmox | DC01 (100), Wazuh (110), SOAR/IRIS/guard/retry (120), Velociraptor (140) |
+| iMac / VMware Fusion | WIN11-SOC, Ubuntu target and Caldera |
+| DARO-AI | Ollama, Open WebUI, authenticated gateway, ADK work, discovery/queue/investigation services |
+| Raspberry Pi 3 B+ | Tailscale, UpSnap and restricted management operations |
 
-Both Windows 11 and the Ubuntu target are domain members. Ubuntu's Linux identity integration is documented in the [join walkthrough](../../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md); a Wazuh agent on that target has not yet been verified.
+Ollama is no longer a Proxmox/VMware guest in the current record. VM 130 was retired. Both Windows 11 and Ubuntu are AD members. Ubuntu's Wazuh collection is still unverified.
 
-Ollama is still on Proxmox in the latest integration tests. The planned iMac move is not shown as completed.
+## Detection, triage and investigation
 
-## Observed paths
+```mermaid
+flowchart TD
+  E["Windows / DC events"] --> W["Wazuh rules and archives"]
+  L["Linux marker test"] --> W
+  W -->|"Selected rules; verified HTTPS"| S["Shuffle normalisation"]
+  S --> G["Ingestion guard and duplicate state"]
+  G --> I["IRIS original alert and observables"]
+  I --> V1["V1 gateway triage"]
+  V1 -->|"Update same alert"| I
+  I --> R["AI-pending recovery worker"]
+  R --> V1
+  I -->|"Read-only discovery"| Q["Durable investigation queue"]
+  Q --> B["Scoped Python evidence collection"]
+  W -->|"Restricted APIs / historical alerts"| B
+  B --> V2["V2 structured model report"]
+  V2 --> F["Local evidence bundle and report"]
+  F --> H["Analyst review"]
+```
 
-| Path | Recorded validation |
+The automated V2 path collects evidence deterministically before asking the model for a report. Separately, an interactive ADK orchestrator was tested with triage, endpoint and correlation tools. Neither path establishes operational MCP integration or automatic response.
+
+## Verified paths and boundaries
+
+| Path | Recorded result |
 |---|---|
-| Windows 11 ↔ DC01 | DNS discovery, domain join and domain-user sign-in |
-| Ubuntu target ↔ DC01 | realmd/SSSD domain join; AD-user/group resolution, password authentication and automatic home creation |
-| WIN11-SOC / DC01 → Wazuh | Both agents Active; endpoint and authentication telemetry |
-| Windows Sysmon → archive pipeline | Manager JSON archives → Filebeat → indexer → Discover |
-| Caldera / Linux target | Working agent/session checks and blue-team response ability results |
-| Synthetic JSON → Shuffle → IRIS | API creation and visible test alert |
-| Shuffle → Ollama | HTTP response to a fixed test prompt; CPU inference took about two minutes in one check |
-| Simple Ollama field → IRIS | Model-name value visible in a test note |
-| Python test result → IRIS | Mapping configured; final stored note not yet verified |
+| Windows / Ubuntu ↔ DC01 | Domain integration and normal-user authentication verified |
+| WIN11-SOC / DC01 → Wazuh | Active agents and selected event/detection tests |
+| Wazuh → Shuffle → guard → IRIS | Live selected alerts; duplicate and restart tests; original evidence preserved |
+| IRIS pending alert → recovery → gateway | Existing alert recovered after an AI outage |
+| AI host → IRIS / Wazuh API | Separate restricted read identities and TLS checks |
+| AI host → Indexer | Dedicated forwarding-only SSH identity, document restrictions, bounded search and pinned TLS compatibility policy |
+| WIN11-SOC → Velociraptor | Enrolment and manual process collection |
+| Analyst → dashboards | Loopback SSH forwards, private service trust and application login |
+| Pi → physical hosts | Reported Wake-on-LAN and restricted graceful shutdown; complete cold-start chain unverified |
 
-## Physical network baseline and access
+## Network and access caveats
 
-The earlier working physical baseline used the iMac's dedicated lab Ethernet and the mini PC's separate lab Ethernet through switch ports 2/3, both untagged VLAN 122 with PVID 122. Proxmox management uses `vmbr0`; lab VMs use `vmbr1` in the recorded later setup.
+The recorded working physical baseline places iMac, Proxmox and AI lab adapters on VLAN 122. Proxmox management uses `vmbr0`; service guests use `vmbr1`. The AI host has a separate connected interface for updates. No default lab-interface route and a successful ping do not prove full isolation or absence of forwarding.
 
-SSH jump/tunnel access lets the iMac reach lab interfaces without publishing administration services. Examples contain loopback listeners and placeholders only. Caldera's UI and the Manx WebSocket needed separate forwards during training.
-
-These facts do not establish comprehensive home-LAN isolation or working policy-controlled routing between VLAN 121 and 122. Temporary internet adapters used for downloads must be checked and removed/disconnected after use; the record is not a live adapter audit.
-
-## Next architecture change
-
-The [planned design](../planned-design/README.md) retains controlled segmentation and the AI-host move as future work. The next application milestone is safe handling of actual model output and a verified IRIS note, followed by dynamic Windows-event processing.
+Caldera retained a management path needed by startup after a later adapter test. The dedicated bridge still shares the physical lab environment with the iMac's adapter. IPv6, temporary adapters, Docker forwarding and home/management deny paths need explicit tests before broader emulation. The [future design](../planned-design/README.md) keeps the analysis range and response controls clearly pending.

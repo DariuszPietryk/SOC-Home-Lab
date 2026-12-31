@@ -1,17 +1,21 @@
-# Planned architecture and integration milestones
+# Planned architecture and next milestones
 
-[Home](../../README.md) · [Current topology](../current/README.md)
+[Home](../../README.md) · [Current architecture](../current/README.md)
 
-My next design work improves separation, resource headroom and the reliability of the triage path.
+**Updated: 31 December 2026.** The November VMware AI proposal was superseded by a dedicated physical GPU host. Live guarded ingestion and queued investigations are now documented as working. The remaining work is about evidence quality, controlled response and reliable operation.
 
-| Change | Intended benefit | Completion condition |
+| Next change | Intended benefit | Completion condition |
 |---|---|---|
-| Controlled endpoint/server routing | Explicit service permissions across lab zones | Tested allow/deny rules and retained management access |
-| Move Ollama to VMware | Reduce pressure on the Proxmox host | Verified iMac capacity, deployed guest, transferred model configuration and successful Shuffle API retest |
-| Deterministic evidence decoding | Inspect actual encoded PowerShell text | Base64/UTF-16LE decoding test without executing decoded content |
-| Model-output validator | Reject malformed, contradictory or unsupported assessments | Tested parsing, schema/value/evidence checks and human-review failure path |
-| Dynamic Wazuh → IRIS flow | Link actual detections to investigation records | New benign endpoint test correlated through all stages, with meaningful severity and deduplication |
+| ProcessGuid-based Wazuh correlation | Combine validated process/file/network activity | Reconciled rule IDs, positive/negative tests, live rule matches and deliberate forwarding changes |
+| V2 report publishing | Put reviewed investigation output beside the IRIS alert/case | Separate controlled writer, safe updates and verified stored report |
+| MCP and Velociraptor integration | Retrieve deeper endpoint evidence | Working protocol/tools, restricted identity, bounded collection and audited results |
+| Human-approved response | Test containment and AD test-account actions | Explicit approval/target checks, execution audit, success verification and rollback |
+| Better risk context | Address underweighted privilege, time and asset context | Defined baseline/timezone plus measured evaluation of supported findings |
+| Outage/backlog recovery | Preserve alerts/jobs through delivery and service outages | Tested Shuffle/IRIS outages, reconciliation limits, lease/crash boundaries and alerting |
+| Compliant Indexer PKI | Remove the legacy strict-format compatibility exception | Trusted replacement CA/certificates, approved pin transition and negative tests |
+| Dedicated analysis range | Keep future autonomous testing away from the iMac and management | Independently enforced allow/deny paths, no host/shared-service access and reviewed recovery |
+| Full remote cold startup | Repeatable remote demonstration readiness | Verified iMac VPN/wake, Windows startup and full dependency checks after shutdown |
 
-The iMac's 64 GB upgrade and VMware AI deployment are not verified. CyberChef/Open WebUI and a dedicated GPU machine are not part of the deployed inventory. A browser CyberChef image is not assumed to provide a generic decoding REST API.
+CyberChef, Strix, Nuclei, garak and an internet-simulation sandbox were discussed but are not installed milestones in the reviewed record. A screenshot or planned diagram is not deployment evidence.
 
-The latest Python node is a hardcoded smoke test. The safeguards above are planned behaviour, not currently implemented capabilities. No model verdict alone authorises closure or endpoint action.
+No model verdict alone authorises closure or response. DC01 and real administrative accounts are protected from containment tests. Dedicated test identities and a verified recovery path are prerequisites for the future response work.

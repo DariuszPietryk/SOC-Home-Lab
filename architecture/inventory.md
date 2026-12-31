@@ -2,41 +2,58 @@
 
 [Home](../README.md) · [Topology](current/README.md)
 
-**Updated: 29 November 2026.** I now have seven documented VM roles across two hosts. Allocations below are last recorded values, not measurements of current consumption.
+**Updated: 31 December 2026. Recorded environment through 29 December.** This is a documented inventory, not a live resource or availability audit. There are seven current VM roles, a dedicated physical AI host and a physical management Pi.
 
 ## Physical hosts
 
-| Host / equipment | Role | Recorded state |
+| Host | Role | Latest documented state |
 |---|---|---|
-| BOSGAME mini PC / Proxmox | Infrastructure and automation | 32 GB RAM installed, two 16 GB modules; replaces the earlier 16 GB inventory |
-| Intel iMac, 2019, six-core i5 | VMware endpoints and Caldera | 40 GB RAM last verified; 64 GB upgrade ordered but not confirmed installed |
-| Managed TP-Link switch and dedicated adapters | Physical lab path between the hosts | Shared VLAN 122 baseline worked; exact live addressing and device identifiers omitted |
-| ER605 | Intended routing and lab policy | Configuration/troubleshooting documented; complete routed segmentation not established here |
-| Personal router / NAS | Outside emulation scope | Not attack targets; private management/storage details excluded |
+| BOSGAME mini PC / Proxmox | Infrastructure, SIEM, SOAR and DFIR | Ryzen 5 3550H, 4 cores/8 threads; 32 GB RAM; 512 GB-class NVMe |
+| Intel iMac, 2019, six-core i5 | Analyst workstation and VMware guests | 40 GB RAM last verified; the ordered 64 GB upgrade is still not confirmed installed |
+| Dedicated Ubuntu DARO-AI | Local inference and investigations | RTX 4060 Ti 16 GB + RTX 3060 12 GB; 1000 W PSU reported; 512 GB system NVMe and 1 TB Crucial MX500 data SSD |
+| Raspberry Pi 3 Model B+ | Remote management | Tailscale, UpSnap, private HTTPS and restricted wake/shutdown configuration reported working |
+| TP-Link ER605 and dedicated Ethernet adapters | Physical lab connectivity | iMac port 2, Proxmox port 3 and AI host port 5 on the recorded VLAN 122 baseline; port 4 management |
+| Personal router / NAS | Outside emulation scope | Private management/storage details omitted; not attack targets |
+
+The AI host's CPU and system RAM were not captured in the reviewed records. Combined GPU capacity does not form one physically unified memory pool. I have not invented the missing specifications.
 
 ## Proxmox VMs
 
-| VM | Guest / services | Last recorded allocation | Status in this record |
+| ID / VM | Guest and services | Last documented allocation | Recorded status |
 |---|---|---|---|
-| 100 — DC01 | Windows Server 2025; AD DS, DNS, Wazuh agent | 2 vCPU; 6144 MiB RAM; 80 GiB disk | Rebuilt directly on Proxmox; domain and monitoring tests passed |
-| 110 — Wazuh SIEM | Ubuntu; manager, indexer, dashboard, Filebeat | 3 vCPU; 8192 MiB RAM | Windows endpoint/DC alerts and archive indexing validated |
-| 120 — Shuffle SOAR | Ubuntu; Shuffle and separate DFIR-IRIS 2.4.29 Compose project | 2 vCPU recorded earlier; last allocation shown 7008 MiB | Both stacks ran together in the recorded check; 7168 MiB was the target, not the exact later displayed value |
-| 130 — Ollama AI | Ubuntu; Ollama, Qwen3 trials, custom `soc-l1-analyst` | 2 vCPU; 4096 MiB RAM; 40 GiB disk | Used for the later Shuffle API tests; relocation remains planned |
+| 100 - DC01 | Windows Server 2025, AD DS/DNS, Wazuh agent | 2 vCPU; 5 GB reported in the later inventory; 80 GB disk | Windows/Linux domain integration and Windows identity tests working; earlier allocation was 6144 MiB |
+| 110 - Wazuh SIEM | Ubuntu, manager/indexer/dashboard/Filebeat | 3 vCPU; 8 GB RAM; 120 GB disk in the later inventory | Windows/DC monitoring, archives and selected live forwarding verified; API record reports 4.14.9 rc2 |
+| 120 - SOAR | Ubuntu, Shuffle, IRIS 2.4.29, ingestion guard, AI retry | 2 vCPU; 7008 MiB RAM last shown; 80 GB disk | Guarded ingestion, duplicate checks, AI-independent enrichment and scheduled retry demonstrated |
+| 140 - Velociraptor DFIR | Ubuntu, Velociraptor 0.77.6 | 2 vCPU; 4096 MiB RAM; 40 GiB disk provisioned | Server running, WIN11-SOC enrolled and manual process collection completed |
 
-IRIS is an application stack on VM 120. It is not an additional VM. CPU/model inference and combined service memory remain constraints; a host's high displayed VM memory use alone does not establish guest memory pressure.
+Allocations mix the units used in the original records; they are not measurements of current consumption. IRIS, the guard and retry worker share VM 120. Velociraptor's initially smaller root filesystem was expanded into free guest LVM space.
 
-## VMware Fusion VMs on the iMac
+## VMware Fusion VMs
 
-| VM | Purpose | Latest documented status |
+| VM | Role | Latest documented result |
 |---|---|---|
-| Windows 11 / WIN11-SOC | Domain-joined endpoint; Sysmon and Wazuh | Domain sign-in, rename/OU placement and event visibility validated |
-| Ubuntu target / UBUNTUTARGET | Domain-joined Linux member and emulation/response target | realmd/SSSD join, AD-user authentication/group resolution, Servers OU placement and automatic home creation validated; lab SSH worked |
-| MITRE Caldera | Training, emulation and response exercises | Agent/session work and blue response ability results recorded |
+| WIN11-SOC | Domain-joined Windows 11, Sysmon, Wazuh, Caldera test target and Velociraptor client | Detection and full investigation demonstration; forensic enrolment; focused network/file telemetry verified |
+| UBUNTUTARGET | Domain-joined Linux member and training target | realmd/SSSD, AD user/groups, login and home creation verified; Wazuh enrolment still unverified |
+| MITRE Caldera | Authorised emulation and training | Earlier blue response exercise and December harmless Windows ability; VMware-hosted throughout |
 
-Ubuntu's domain integration is complete in the recorded tests; its Wazuh-agent enrollment and Linux security-event collection remain unverified. The [Ubuntu join walkthrough](../labs/05-active-directory-detections/LINUX_DOMAIN_JOIN.md) explains my setup and checks. Open WebUI was proposed; a completed deployment is not recorded. CyberChef was discussed and remains planned.
+Fusion was reported upgraded to Professional 26H2, build 25993742, with VM registrations retained. That is a recorded version, not a statement about the latest available release. Caldera's management and dedicated lab adapters need continued review; the later startup fix required management connectivity. Complete isolation is not established by this inventory.
 
-## Replaced and planned systems
+## AI host services
 
-The problematic Windows Server guest on VMware was superseded by a fresh Proxmox build; it was not successfully migrated as the final DC. Deletion of the old guest is not confirmed and it is not counted as an active role.
+| Service | Purpose / observed state |
+|---|---|
+| Ollama | Local backend; later restricted to loopback; model data moved to `/srv/daro-ai/models` on the ext4 SSD |
+| Open WebUI | Interactive local models and knowledge; confirmed deployed in December |
+| DARO gateway | Authenticated HTTPS access to the approved V1 SOC model |
+| DARO V1 | `daro-soc:latest`, recorded Foundation-Sec 8B profile, used by initial live triage |
+| DARO V2 | Recorded `qwen3.6:27b`; interactive ADK specialists and automated bounded report generation |
+| Discovery / queue / investigator | Read-only IRIS discovery, persistent SQLite jobs and local evidence/report files |
+| Indexer link | Dedicated restricted SSH forwarding service for historical evidence retrieval |
 
-A VMware Ollama guest and 64 GB iMac configuration remain planned. Purchasing RAM and discussing allocation do not establish installation or migration.
+General assistant, teaching and development model profiles were also tested. They do not establish additional security permissions or separate physical agents. Private knowledge sources and model configuration exports are excluded.
+
+## Retired and planned
+
+Old Proxmox Ollama VM 130 was removed after the physical AI host took over. The earlier proposed VMware AI move was superseded. Old VMware server/service/recovery copies are not counted as current roles and should remain off unless deliberately restored.
+
+MCP deep investigation, automated report write-back, account remediation, endpoint containment and an isolated analysis sandbox remain future work. CyberChef, Strix, Nuclei and garak were discussed; installation is not recorded. Do not list them as deployed tools.
