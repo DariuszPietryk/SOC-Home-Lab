@@ -1,7 +1,9 @@
 # Windows 11 endpoint
 
-[Home](../../README.md) · [Domain/detection case study](../../labs/05-active-directory-detections/README.md)
+[Home](../../README.md) · [Identity case](../../labs/05-active-directory-detections/README.md) · [December demonstration](../../labs/10-daro-v2-investigation/DEMONSTRATION.md)
 
-My VMware Windows 11 endpoint is domain joined, renamed WIN11-SOC and placed in the lab Workstations OU. It retains its Wazuh/Sysmon collection. I verified normal domain-user sign-in, searchable process telemetry and the existing PowerShell custom detection.
+My VMware Windows 11 endpoint is domain joined, named WIN11-SOC and placed in the Workstations OU. It runs Sysmon, Wazuh and the enrolled Velociraptor client, and is the authorised Windows target for the controlled Caldera exercise.
 
-The original positive detector test and later retest remain distinct from unexecuted negative-test coverage. Automatic forwarding of a new Windows event through the latest AI/IRIS flow has not yet been validated.
+The December demonstration followed a new endpoint detection through Wazuh, Shuffle, IRIS and a saved local V2 report. A later rule `100101` positive control matched at level 13. The initial negative test used a different identity/integrity, so the proposed same-user controlled retest remains unverified.
+
+I added focused PowerShell file/network telemetry and verified local Sysmon and manager-archive events for the same process instance. [Lab 12](../../labs/12-process-guid-correlation/README.md) records the manual correlation and pending Wazuh rules. Velociraptor process collection worked; automated containment and DARO forensic integration are still pending.

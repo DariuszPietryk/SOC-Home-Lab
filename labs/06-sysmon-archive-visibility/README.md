@@ -34,3 +34,7 @@ Collection, archiving, indexing and alerting are separate stages. Enabling a man
 Raw archiving is now a deliberate detection-engineering feature in the last validated setup, rather than just the earlier temporary diagnostic toggle. Its current runtime setting has not been rechecked here. Retention, disk monitoring and appropriate index lifecycle policy remain necessary; enabling archives does not justify publishing their contents.
 
 [PowerShell alert follow-up](../01-encoded-powershell-detection/FOLLOW_UP_2026-11-27.md) records the subsequent rule/index investigation.
+
+## December continuation
+
+[Lab 12](../12-process-guid-correlation/README.md) records a later manager-archive check with PowerShell Events 1/3/11 and explains why those records did not yet prove an alert-producing correlation rule. The November result above retains its original date and scope.

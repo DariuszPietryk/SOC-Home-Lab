@@ -2,7 +2,7 @@
 
 [Guide index](README.md) · [Next: Caldera](10-caldera.md)
 
-**Prerequisites:** a working Shuffle webhook, running Wazuh manager and local Ubuntu journal collection. This is the Linux-event test actually demonstrated in Lab 03. Windows-to-Shuffle is a separate future exercise.
+**Prerequisites:** a working Shuffle webhook, running Wazuh manager and local Ubuntu journal collection. This is the Linux-event test actually demonstrated in Lab 03. This is the historical November Linux test. The later Windows endpoint path is documented in [the December demonstration](../../labs/10-daro-v2-investigation/DEMONSTRATION.md).
 
 1. On the Wazuh VM check for rule ID `100102` conflicts, back up local rules privately, then install the lab rule from the repository root:
 
